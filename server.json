@@ -3,7 +3,7 @@
   "name": "com.silklinedata/silkline",
   "title": "Silkline",
   "description": "The Chinese internet, as one API. Xiaohongshu, Douyin, Weibo, Taobao and more, paid per record.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://silklinedata.com/",
   "repository": {
     "url": "https://github.com/silklinedata/silkline-mcp",

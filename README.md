@@ -25,7 +25,7 @@ That is the whole setup. [Get a key](https://silklinedata.com/keys) · [Every en
 
 - **Your context stays small.** Three tools by default, not 273. The agent searches the catalog, then calls what it found.
 - **Searching is free and needs no key.** Connect, list the tools and browse every endpoint before you spend anything.
-- **Honest billing.** You pay per record returned. Errors and timeouts on our side are not charged. Balance does not expire.
+- **Honest billing.** You pay per record returned. Errors and timeouts on our side are not charged.
 
 ## Connect in a minute
 
