@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.silklinedata/silkline",
+  "title": "Silkline",
+  "description": "The Chinese internet, as one API. Xiaohongshu, Douyin, Weibo, Taobao and more, paid per record.",
+  "version": "1.0.0",
+  "websiteUrl": "https://silklinedata.com/",
+  "repository": {
+    "url": "https://github.com/silklinedata/silkline-mcp",
+    "source": "github"
+  },
+  "icons": [{ "src": "https://silklinedata.com/logo.png", "mimeType": "image/png", "sizes": ["512x512"] }],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.silklinedata.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your Silkline API key (create one at https://silklinedata.com/keys).",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {api_key}",
+          "variables": { "api_key": { "description": "Your Silkline API key, starting with slk_.", "isRequired": true, "isSecret": true } }
+        }
+      ]
+    }
+  ]
+}
