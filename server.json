@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.silklinedata/silkline",
   "title": "Silkline",
-  "description": "The Chinese internet, as one API. Xiaohongshu, Douyin, Weibo, Taobao and more, paid per record.",
-  "version": "1.0.1",
+  "description": "Data is no longer your AI's limit. 300+ live data sources, one API and one MCP, paid per record.",
+  "version": "1.0.2",
   "websiteUrl": "https://silklinedata.com/",
   "repository": {
     "url": "https://github.com/silklinedata/silkline-mcp",

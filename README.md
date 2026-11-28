@@ -2,9 +2,11 @@
 
 [![mcptry](https://mcptry.com/badge/com.silklinedata/silkline)](https://mcptry.com/servers/com.silklinedata/silkline)
 
-**The Chinese internet, as one API, now inside your AI agent.**
+**Data is no longer your AI's limit.**
 
-Ask Claude, Cursor or any MCP client for Xiaohongshu notes, Douyin comments, Weibo hot searches or Taobao products, and it fetches them live, as clean JSON, while you watch. One hosted server, three tools, **273 endpoints across 33 platforms**. Pay per record. No subscription, nothing to install.
+300+ live data sources for your agent — one API, one MCP, paid per record.
+
+Ask Claude, Cursor or any MCP client for Xiaohongshu notes, Douyin comments, Weibo hot searches or Taobao products, and it fetches them live, as clean JSON, while you watch. One hosted server, three tools, **300+ endpoints across 34 platforms**. Pay per record. No subscription, nothing to install.
 
 ```bash
 claude mcp add --transport http silkline https://api.silklinedata.com/mcp \
@@ -19,17 +21,17 @@ That is the whole setup. [Get a key](https://silklinedata.com/keys) · [Every en
 
 | Without it | With it |
 |---|---|
-| A scraper per platform, each with its own login, layout and breakage | One address and one key for all 33 platforms |
+| A scraper per platform, each with its own login, layout and breakage | One address and one key for all 34 platforms |
 | Your agent guesses which data exists | `search_endpoints` tells it, with parameters and the price per record |
 | Surprise bills | Every answer says what that call cost and what is left |
 
-- **Your context stays small.** Three tools by default, not 273. The agent searches the catalog, then calls what it found.
+- **Your context stays small.** Three tools by default, not 300+. The agent searches the catalog, then calls what it found.
 - **Searching is free and needs no key.** Connect, list the tools and browse every endpoint before you spend anything.
 - **Honest billing.** You pay per record returned. Errors and timeouts on our side are not charged.
 
 ## Connect in a minute
 
-1. Sign in at [silklinedata.com](https://silklinedata.com) and create an API key on the [API keys page](https://silklinedata.com/keys). New accounts get trial credit.
+1. Sign in at [silklinedata.com](https://silklinedata.com) and create an API key on the [API keys page](https://silklinedata.com/keys).
 2. Add the server to your client. The address is `https://api.silklinedata.com/mcp` (Streamable HTTP), and the key goes in the header `Authorization: Bearer slk_...`.
 3. Ask in plain words: *"Find 20 Xiaohongshu notes about coffee from this month and summarise what people complain about."*
 
