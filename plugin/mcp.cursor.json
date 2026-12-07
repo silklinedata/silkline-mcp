@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "silkline": {
+      "url": "https://api.silklinedata.com/mcp",
+      "headers": { "Authorization": "Bearer ${env:SILKLINE_API_KEY}" }
+    }
+  }
+}

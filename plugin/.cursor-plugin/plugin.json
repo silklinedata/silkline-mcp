@@ -1,0 +1,21 @@
+{
+  "name": "silkline",
+  "displayName": "Silkline",
+  "version": "1.1.0",
+  "description": "Live public data from Xiaohongshu, Douyin, Weibo, Taobao and 30 more platforms in Cursor: 300+ endpoints over one remote MCP server, paid per record, with skills for picking the endpoint, exporting a capped table and comparing one keyword across platforms.",
+  "author": { "name": "Silkline" },
+  "homepage": "https://silklinedata.com/docs/mcp",
+  "repository": "https://github.com/silklinedata/silkline-mcp",
+  "license": "MIT",
+  "keywords": ["mcp", "data", "xiaohongshu", "douyin", "weibo", "taobao", "china"],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.cursor.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "SILKLINE_API_KEY": { "type": "string", "title": "Silkline API key", "description": "Your key from https://silklinedata.com/keys (starts with slk_).", "minLength": 1 }
+    },
+    "required": ["SILKLINE_API_KEY"]
+  },
+  "logo": "./logo.png"
+}

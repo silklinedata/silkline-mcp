@@ -1,0 +1,14 @@
+{
+  "name": "silkline",
+  "owner": { "name": "Silkline" },
+  "metadata": { "description": "Silkline's plugin for Cursor: live public data from Xiaohongshu, Douyin, Weibo, Taobao and 30 more platforms." },
+  "plugins": [
+    {
+      "name": "silkline",
+      "source": "plugin",
+      "description": "Live public data from Xiaohongshu, Douyin, Weibo, Taobao and 30 more platforms: find the endpoint, fetch the records, export a table with a spending cap.",
+      "category": "Data",
+      "tags": ["mcp", "data", "xiaohongshu", "douyin", "weibo", "china", "api"]
+    }
+  ]
+}

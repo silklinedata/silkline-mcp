@@ -6,14 +6,14 @@
 
 300+ live data sources for your agent — one API, one MCP, paid per record.
 
-Ask Claude, Cursor or any MCP client for Xiaohongshu notes, Douyin comments, Weibo hot searches or Taobao products, and it fetches them live, as clean JSON, while you watch. One hosted server, three tools, **300+ endpoints across 34 platforms**. Pay per record. No subscription, nothing to install.
+Ask Claude, Cursor or any MCP client for Xiaohongshu notes, Douyin comments, Weibo hot searches or Taobao products, and it fetches them live, as clean JSON, while you watch. One hosted server, **300+ endpoints across 34 platforms**, and skills that teach your agent to pick the endpoint, cap the spend and hand you a table. Pay per record. No subscription, nothing to install.
 
 ```bash
-claude mcp add --transport http silkline https://api.silklinedata.com/mcp \
-  --header "Authorization: Bearer $SILKLINE_API_KEY"
+claude plugin marketplace add silklinedata/silkline-mcp
+claude plugin install silkline@silkline
 ```
 
-That is the whole setup. [Get a key](https://silklinedata.com/keys) · [Every endpoint](ENDPOINTS.md) · [Other clients](#connect-in-a-minute) · [Pricing](https://silklinedata.com/pricing)
+Claude Code asks for your API key once. That is the whole setup. [Get a key](https://silklinedata.com/keys) · [Every endpoint](ENDPOINTS.md) · [Other clients](#connect-in-a-minute) · [Pricing](https://silklinedata.com/pricing)
 
 ---
 
@@ -25,11 +25,23 @@ That is the whole setup. [Get a key](https://silklinedata.com/keys) · [Every en
 | Your agent guesses which data exists | `search_endpoints` tells it, with parameters and the price per record |
 | Surprise bills | Every answer says what that call cost and what is left |
 
-- **Your context stays small.** Three tools by default, not 300+. The agent searches the catalog, then calls what it found.
+- **Your context stays small.** Seven tools, not 300+. The agent searches the catalog, then calls what it found.
 - **Searching is free and needs no key.** Connect, list the tools and browse every endpoint before you spend anything.
 - **Honest billing.** You pay per record returned. Errors and timeouts on our side are not charged.
 
-## Connect in a minute
+## Install
+
+### As a plugin (MCP server plus four skills)
+
+| Client | Commands |
+|---|---|
+| Claude Code | `claude plugin marketplace add silklinedata/silkline-mcp`, then `claude plugin install silkline@silkline`. It asks for the key. |
+| Codex | `codex plugin marketplace add silklinedata/silkline-mcp`, then `codex plugin add silkline@silkline`, and `export SILKLINE_API_KEY=slk_...` where Codex runs. |
+| Cursor | The plugin manifest is in [`.cursor-plugin/`](.cursor-plugin/). Until it is listed in Cursor's marketplace, connect the plain MCP server: [clients/cursor.md](clients/cursor.md). |
+
+The plugin is the folder [`plugin/`](plugin/): one manifest per client, the MCP connection and the skills.
+
+### As a plain MCP server
 
 1. Sign in at [silklinedata.com](https://silklinedata.com) and create an API key on the [API keys page](https://silklinedata.com/keys).
 2. Add the server to your client. The address is `https://api.silklinedata.com/mcp` (Streamable HTTP), and the key goes in the header `Authorization: Bearer slk_...`.
@@ -37,23 +49,37 @@ That is the whole setup. [Get a key](https://silklinedata.com/keys) · [Every en
 
 | Client | How |
 |---|---|
-| Claude Code | One command, above. Details: [clients/claude-code.md](clients/claude-code.md) |
-| Claude Desktop and claude.ai | Custom connector: [clients/claude-desktop.md](clients/claude-desktop.md) |
+| Claude Code | `claude mcp add --transport http silkline https://api.silklinedata.com/mcp --header "Authorization: Bearer $SILKLINE_API_KEY"`. Details: [clients/claude-code.md](clients/claude-code.md) |
+| Claude Desktop and claude.ai | Custom connector `https://api.silklinedata.com/mcp/connect`: it signs you in and makes the key itself. [clients/claude-desktop.md](clients/claude-desktop.md) |
 | Cursor | `~/.cursor/mcp.json`: [clients/cursor.md](clients/cursor.md) |
 | VS Code (GitHub Copilot) | `.mcp.json` or `~/.copilot/mcp-config.json`: [clients/vscode.md](clients/vscode.md) |
 | Codex | `~/.codex/config.toml`: [clients/codex.md](clients/codex.md) |
 | Gemini CLI | One command: [clients/gemini-cli.md](clients/gemini-cli.md) |
 | Anything else that speaks Streamable HTTP | [clients/other.md](clients/other.md) |
 
+Want your agent to set it up? Point it at [llms-install.md](llms-install.md).
+
 A client that takes only an address and no headers can use `https://api.silklinedata.com/mcp/slk_YOUR_KEY`. That address *is* your key: do not share it or post a screenshot of it. If it leaks, revoke the key on the API keys page and create another.
 
-## The three tools
+## The tools
 
 | Tool | What it does | Key | Cost |
 |---|---|---|---|
-| `search_endpoints` | Finds endpoints by keywords (English or Chinese) and platform. Each result has the endpoint id, what it returns, the price per record and its parameters. With no arguments it lists every platform. | not needed | free |
+| `search_endpoints` | Finds endpoints by keywords (English or Chinese) and platform. Each result has the endpoint id, what it returns (`returns`: the fields of a record), the price per record and its parameters. With no arguments it lists every platform. | not needed | free |
 | `call_endpoint` | Fetches live public data from one endpoint. Takes `endpoint`, `params`, `limit` (1 to 100, default 10) and `cursor` for the next page. | needed | per record returned |
-| `get_balance` | Shows the balance in USD: paid, trial credit, and what open requests are holding. | needed | free |
+| `start_job`, `get_job` | For more than 100 records in one go: a background job whose `limit` is also its spending cap; follow it and read its records with `get_job`. | needed | per record delivered |
+| `list_requests` | Your calls, newest first, or one by its `request_id`: endpoint, parameters, records, what it cost and why it failed. | needed | free |
+| `get_usage` | Your spending per day and endpoint. | needed | free |
+| `get_balance` | Your balance (paid, trial credit, held by running calls) and the page to add funds. | needed | free |
+
+## The skills
+
+| Skill | Use it for |
+|---|---|
+| [`silkline-find-endpoint`](plugin/skills/silkline-find-endpoint/SKILL.md) | Asks what you need when it is vague, names one to three endpoints with their price, tries one small call before fetching more. |
+| [`silkline-export-table`](plugin/skills/silkline-export-table/SKILL.md) | Hundreds or thousands of records to CSV or JSON: agrees a spending cap first, pages or runs a job, removes duplicates, checks the file. |
+| [`silkline-cross-platform`](plugin/skills/silkline-cross-platform/SKILL.md) | One keyword or brand on Xiaohongshu, Douyin and Weibo side by side. |
+| [`silkline-spend`](plugin/skills/silkline-spend/SKILL.md) | What a call cost, why it came back empty, what you spent today, your balance. |
 
 ### What a session looks like
 
@@ -129,7 +155,7 @@ Posts, videos, comments, products, reviews, rankings and creator data. The full 
 
 You pay per record; when a request returns few records or none, it is charged at most the endpoint minimum for each page it reads, possibly less, and errors or timeouts on our side are not charged.
 
-Each endpoint's price per record and minimum per page are in [ENDPOINTS.md](ENDPOINTS.md) and on the [pricing page](https://silklinedata.com/pricing). Asking for more records than you need costs more, so set `limit` to what you need. Sending the same call again is charged again: if a call timed out, check `get_balance` or the [Requests page](https://silklinedata.com/requests) first.
+Each endpoint's price per record and minimum per page are in [ENDPOINTS.md](ENDPOINTS.md) and on the [pricing page](https://silklinedata.com/pricing). Asking for more records than you need costs more, so set `limit` to what you need. Sending the same call again is charged again: if a call timed out, check `list_requests` or the [Requests page](https://silklinedata.com/requests) first.
 
 ## Errors
 
@@ -139,9 +165,18 @@ Without a key, with a wrong key or with too little balance, the tool answers wit
 
 Put the key in your client's secret settings or an environment variable, not in a prompt, a committed file or a URL you share. Every example in this repository uses a placeholder (`slk_YOUR_KEY` or `$SILKLINE_API_KEY`); none contains a real key.
 
+## Examples
+
+Two scripts in [`examples/`](examples/) that call the REST API with the same key (Python standard library only):
+
+- `export_csv.py`: one endpoint to a CSV, paging until a record count or a spending cap.
+- `compare_platforms.py`: one keyword on Xiaohongshu, Douyin and Weibo, a table and a CSV.
+
 ## What is in this repository
 
-Connection settings for each client, the list of endpoints, and the [`server.json`](server.json) this server is registered with in the official MCP Registry as `com.silklinedata/silkline`. The server itself is hosted at `https://api.silklinedata.com/mcp`; there is nothing to run locally.
+The plugin ([`plugin/`](plugin/): manifests for Claude Code, Codex and Cursor, the MCP connection, the skills), the marketplace files that point each client at it, connection settings for other clients, the examples, the list of endpoints, and the [`server.json`](server.json) this server is registered with in the official MCP Registry as `com.silklinedata/silkline`. The server itself is hosted at `https://api.silklinedata.com/mcp`; there is nothing to run locally.
+
+[中文说明](README.zh-CN.md)
 
 ## Links
 
