@@ -6,7 +6,9 @@
 
 300+ live data sources for your agent — one API, one MCP, paid per record.
 
-Ask Claude, Cursor or any MCP client for Xiaohongshu notes, Douyin comments, Weibo hot searches or Taobao products, and it fetches them live, as clean JSON, while you watch. One hosted server, **300+ endpoints across 34 platforms**, and skills that teach your agent to pick the endpoint, cap the spend and hand you a table. Pay per record. No subscription, nothing to install.
+![Ten records from ten platforms are lifted out of a wall of page text and land as JSON, each under the endpoint it came from](assets/silkline-mcp.gif)
+
+Ask Claude, Cursor or any MCP client for Xiaohongshu notes, Douyin comments, Weibo hot searches or Taobao products, and it fetches them live, as clean JSON, while you watch. One hosted server, **300+ endpoints across 35 platforms**, and skills that teach your agent to pick the endpoint, cap the spend and hand you a table. Pay per record. No subscription, nothing to install.
 
 ```bash
 claude plugin marketplace add silklinedata/silkline-mcp
@@ -21,7 +23,7 @@ Claude Code asks for your API key once. That is the whole setup. [Get a key](htt
 
 | Without it | With it |
 |---|---|
-| A scraper per platform, each with its own login, layout and breakage | One address and one key for all 34 platforms |
+| A scraper per platform, each with its own login, layout and breakage | One address and one key for all 35 platforms |
 | Your agent guesses which data exists | `search_endpoints` tells it, with parameters and the price per record |
 | Surprise bills | Every answer says what that call cost and what is left |
 
@@ -40,6 +42,12 @@ Claude Code asks for your API key once. That is the whole setup. [Get a key](htt
 | Cursor | The plugin manifest is in [`.cursor-plugin/`](.cursor-plugin/). Until it is listed in Cursor's marketplace, connect the plain MCP server: [clients/cursor.md](clients/cursor.md). |
 
 The plugin is the folder [`plugin/`](plugin/): one manifest per client, the MCP connection and the skills.
+
+### One click
+
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=silkline&config=eyJ1cmwiOiJodHRwczovL2FwaS5zaWxrbGluZWRhdGEuY29tL21jcCIsImhlYWRlcnMiOnsiQXV0aG9yaXphdGlvbiI6IkJlYXJlciAke2VudjpTSUxLTElORV9BUElfS0VZfSJ9fQ%3D%3D) [![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_MCP_server-0A0A0B?style=for-the-badge)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522silkline%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.silklinedata.com%252Fmcp%2522%252C%2522headers%2522%253A%257B%2522Authorization%2522%253A%2522Bearer%2520slk_YOUR_KEY%2522%257D%257D)
+
+The Cursor button reads your key from the environment variable `SILKLINE_API_KEY`. The VS Code button opens the server's settings with `slk_YOUR_KEY` in the header: put your key there before you save.
 
 ### As a plain MCP server
 
@@ -83,10 +91,10 @@ A client that takes only an address and no headers can use `https://api.silkline
 
 ### What a session looks like
 
-The agent searches first (a real answer, 2026-11-23, shortened):
+Real answers from 2026-12-09, shortened. The agent searches first, which is free:
 
 ```jsonc
-// search_endpoints { "query": "xiaohongshu notes search", "limit": 2 }
+// search_endpoints { "query": "xiaohongshu notes search", "limit": 1 }
 {
   "endpoints": [
     {
@@ -94,37 +102,40 @@ The agent searches first (a real answer, 2026-11-23, shortened):
       "platform": "Xiaohongshu (RedNote)",
       "title": "Search notes by keyword",
       "summary": "Send a keyword; get matching notes with title, description, author, likes, collects, comments, shares, cover and link.",
-      "price_usd": { "result": "0.001800" },
-      "min_per_page_usd": "0.025000",
+      "price_usd": { "result": "0.001200" },
+      "min_per_page_usd": "0.015000",
       "pageable": true,
       "params": [
         { "name": "keyword", "type": "string", "required": true, "description": "Search keyword. Chinese keywords return the best results." }
       ],
-      "example_params": { "keyword": "护肤" }
+      "example_params": { "keyword": "护肤" },
+      "returns": ["type", "noteId", "url", "title", "description", "publishedAt", "likes", "collects", "comments", "shares", "coverUrl", "hashtags"]
+      // … 13 more fields
     }
   ],
-  "matched": 88
+  "matched": 106
 }
 ```
 
-Then it calls the endpoint it picked:
+Then it calls the endpoint it picked, and the answer says what it cost:
 
 ```jsonc
-// call_endpoint { "endpoint": "xiaohongshu/search", "params": { "keyword": "秋冬穿搭" }, "limit": 10 }
+// call_endpoint { "endpoint": "xiaohongshu/search", "params": { "keyword": "圣诞礼物" }, "limit": 10 }
 {
-  "meta": { "charged_usd": "…", "balance_usd": "…" },
+  "meta": { "request_id": "req_…", "charged_usd": "0.015000", "balance_usd": "10.752240", "items": 10 },
   "cursor": "…",
   "data": [
     {
       "type": "note",
-      "noteId": "6a7718b7000000002800942d",
-      "title": "4️⃣0️⃣套‖学生党秋冬穿搭",
-      "publishedAt": "2026-08-08T11:53:27Z",
-      "likes": 3467,
-      "collects": 1886,
-      "comments": 41,
-      "shares": 352
-      // … author, cover, images and link
+      "noteId": "6ae8b53600000000340340c0",
+      "url": "https://www.xiaohongshu.com/explore/6ae8b53600000000340340c0",
+      "title": "圣诞节有没有小众一点的礼物",
+      "publishedAt": "2026-11-02T16:07:18Z",
+      "likes": 1013,
+      "collects": 449,
+      "comments": 1502,
+      "shares": 91
+      // … description, author, cover and images
     }
     // … 9 more
   ]
@@ -132,6 +143,36 @@ Then it calls the endpoint it picked:
 ```
 
 `meta.charged_usd` is what that call was charged and `meta.balance_usd` what is left. Send the `cursor` back, with the same params, for the next records.
+
+Some endpoints run as a background job, and so does anything over 100 records. The job's `limit` is its spending cap:
+
+```jsonc
+// start_job { "endpoint": "jd-reviews/reviews", "params": { "items": ["100008348542"] }, "limit": 10 }
+{ "id": "job_01M9CVK3FTZ1X537MZRFF14JGD", "status": "queued", "limit": 10, "reserved_usd": "0.140000" }
+
+// get_job { "job_id": "job_01M9CVK3FTZ1X537MZRFF14JGD" }, ten seconds later
+{ "status": "succeeded", "items": 10, "charged_usd": "0.100000", "expires_at": "2026-12-16T07:34:32.949Z" }
+
+// get_job { "job_id": "job_01M9CVK3FTZ1X537MZRFF14JGD", "action": "results" }
+{
+  "data": [
+    {
+      "type": "review",
+      "productId": "100008348542",
+      "text": "屏幕音效：看着舒适不疲劳，买之前还担心通话声音会不会很小，实际使用声音挺大的…",
+      "score": 5,
+      "reviewedAt": "2023-10-12T00:08:15Z",
+      "skuColor": "黑色",
+      "skuSize": "128GB",
+      "imageCount": 1,
+      "goodRate": 96,
+      "reviewTotalText": "200万+"
+      // … images, follow-up review and the shop's reply
+    }
+    // … 9 more
+  ]
+}
+```
 
 ### One tool per endpoint, if you prefer
 
@@ -143,9 +184,9 @@ If you use one or two platforms and want each of their endpoints as its own tool
 
 **Creators and analytics:** Douyin Analytics, Xingtu (Douyin), Pugongying (Xiaohongshu), Huahuo, WeChat Index
 
-**E-commerce:** Taobao, JD.com, 1688, Douyin Shop, TikTok Shop, AliExpress, Amazon
+**E-commerce:** Taobao, JD.com, 1688, Xianyu, Douyin Shop, TikTok Shop, AliExpress, Amazon
 
-**Global:** TikTok, TikTok LIVE, TikTok Creative Center, Instagram, YouTube, Reddit, Threads, Telegram, X (Twitter), IMDb
+**Global:** TikTok, TikTok LIVE, TikTok Creative Center, Instagram, YouTube, Reddit, Threads, Lemon8, Telegram, X (Twitter), IMDb
 
 **Search:** China web search
 
@@ -156,6 +197,8 @@ Posts, videos, comments, products, reviews, rankings and creator data. The full 
 You pay per record; when a request returns few records or none, it is charged at most the endpoint minimum for each page it reads, possibly less, and errors or timeouts on our side are not charged.
 
 Each endpoint's price per record and minimum per page are in [ENDPOINTS.md](ENDPOINTS.md) and on the [pricing page](https://silklinedata.com/pricing). Asking for more records than you need costs more, so set `limit` to what you need. Sending the same call again is charged again: if a call timed out, check `list_requests` or the [Requests page](https://silklinedata.com/requests) first.
+
+Add funds on the [billing page](https://silklinedata.com/billing) by card, Apple Pay, Google Pay or USDT.
 
 ## Errors
 

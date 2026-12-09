@@ -1,10 +1,38 @@
-# Silkline MCP
+# Silkline MCP：小红书、抖音、微博、淘宝、京东的数据，让 AI 自己去取
 
 **数据不再是你的 AI 的上限。**
 
-让 Claude Code、Codex、Cursor 这类 AI 助手直接取小红书笔记、抖音评论、微博热搜、淘宝商品等公开数据：34 个平台、300 多个接口，一个托管的 MCP 服务器，按条收费，不用装任何东西，不用订阅。
+在 Claude Code、Cursor、Codex 里说一句「找 20 篇这个月讲露营的小红书笔记，总结大家在抱怨什么」，AI 就自己去取回来：笔记、视频、评论、热搜、商品、评价，都是当下的公开数据，整理好的 JSON。35 个平台、300 多个接口，一个地址、一个 key，按条付费，不用订阅，不用装任何东西。
 
-[English](README.md) · [拿 key](https://silklinedata.com/keys) · [全部接口](ENDPOINTS.md) · [价格](https://silklinedata.com/zh/pricing)
+![十个平台的十条记录从一面网页文字里被取出来，落成 JSON，每条上面标着它的接口](assets/silkline-mcp.gif)
+
+```bash
+claude plugin marketplace add silklinedata/silkline-mcp
+claude plugin install silkline@silkline
+```
+
+Claude Code 会问一次 key，装完就能用。[拿 key](https://silklinedata.com/keys) · [全部接口和价格](ENDPOINTS.md) · [价格页](https://silklinedata.com/zh/pricing) · [English](README.md)
+
+## 能取什么
+
+| 平台 | 常用的接口 |
+|---|---|
+| 小红书 | 按关键词搜笔记、笔记详情、笔记评论、博主主页和他的笔记、话题下的笔记、商品和商品评价；蒲公英的博主报价和数据报告 |
+| 抖音 | 热榜、按关键词搜视频、视频详情和评论、达人主页和作品；抖音电商的商品和评价；星图的达人数据 |
+| 微博 | 热搜榜、按关键词搜微博、博主的微博、评论和转发 |
+| 淘宝、京东、1688、闲鱼 | 按关键词搜商品（四家都有）；淘宝和京东的商品详情、店铺商品；淘宝、京东、1688 的买家评价（京东评价可以按规格、按起始日期取） |
+| B 站、知乎、公众号、快手、豆瓣 | 搜索、热榜、视频或文章详情、评论、B 站弹幕和字幕；另有头条的文章和视频详情 |
+| TikTok、Instagram、YouTube、X、Reddit、Threads、Telegram | 搜索、帖子和视频、评论、主页；另有亚马逊和速卖通的商品搜索 |
+
+每个接口返回哪些字段、每条多少钱，都在 [ENDPOINTS.md](ENDPOINTS.md)；AI 自己用 `search_endpoints` 查到的那份是最新的。
+
+## 为什么用它
+
+- **不用自己写爬虫。** 每个平台一套登录、一套页面、隔几周坏一次，这些都不归你管了。
+- **AI 知道有什么数据。** 它先搜接口目录（免费、不用 key），看到参数和每条的价，再去调。
+- **花多少看得见。** 每次返回都写着这次收了多少、余额还剩多少；可以给一批任务定花费上限。
+- **不占上下文。** 一共七个工具，不是 300 多个。
+- **没取到不收冤枉钱。** 按返回的条数收，我们这边出错或超时不收。
 
 ## 安装
 
@@ -16,9 +44,31 @@
 | Codex | `codex plugin marketplace add silklinedata/silkline-mcp`，再 `codex plugin add silkline@silkline`；在 Codex 运行的环境里 `export SILKLINE_API_KEY=slk_...` |
 | Cursor | 插件清单在 [`.cursor-plugin/`](.cursor-plugin/)。上 Cursor 插件市场之前，先按普通 MCP 服务器接：[clients/cursor.md](clients/cursor.md) |
 
+### 点一下就装
+
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=silkline&config=eyJ1cmwiOiJodHRwczovL2FwaS5zaWxrbGluZWRhdGEuY29tL21jcCIsImhlYWRlcnMiOnsiQXV0aG9yaXphdGlvbiI6IkJlYXJlciAke2VudjpTSUxLTElORV9BUElfS0VZfSJ9fQ%3D%3D) [![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_MCP_server-0A0A0B?style=for-the-badge)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522silkline%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.silklinedata.com%252Fmcp%2522%252C%2522headers%2522%253A%257B%2522Authorization%2522%253A%2522Bearer%2520slk_YOUR_KEY%2522%257D%257D)
+
+Cursor 的按钮从环境变量 `SILKLINE_API_KEY` 读 key。VS Code 的按钮会打开这个服务器的设置，请求头里是 `slk_YOUR_KEY`，保存之前换成你的 key。
+
 ### 只接 MCP 服务器
 
-地址 `https://api.silklinedata.com/mcp`（Streamable HTTP），请求头 `Authorization: Bearer slk_...`。各客户端的写法在 [clients/](clients/)；claude.ai 和 Claude Desktop 加自定义连接器 `https://api.silklinedata.com/mcp/connect`，它会让你登录、点同意，key 自动建好。想让 AI 自己装：让它读 [llms-install.md](llms-install.md)。
+1. 在 [silklinedata.com](https://silklinedata.com) 登录，到 [API keys 页](https://silklinedata.com/keys)建一个 key。
+2. 把服务器加进你的客户端：地址 `https://api.silklinedata.com/mcp`（Streamable HTTP），请求头 `Authorization: Bearer slk_...`。
+3. 直接用中文说要什么。
+
+| 客户端 | 怎么接 |
+|---|---|
+| Claude Code | `claude mcp add --transport http silkline https://api.silklinedata.com/mcp --header "Authorization: Bearer $SILKLINE_API_KEY"`，细节见 [clients/claude-code.md](clients/claude-code.md) |
+| Claude Desktop 和 claude.ai | 加自定义连接器 `https://api.silklinedata.com/mcp/connect`，它让你登录、点同意，key 自动建好：[clients/claude-desktop.md](clients/claude-desktop.md) |
+| Cursor | `~/.cursor/mcp.json`：[clients/cursor.md](clients/cursor.md) |
+| VS Code（GitHub Copilot） | `.mcp.json` 或 `~/.copilot/mcp-config.json`：[clients/vscode.md](clients/vscode.md) |
+| Codex | `~/.codex/config.toml`：[clients/codex.md](clients/codex.md) |
+| Gemini CLI | 一条命令：[clients/gemini-cli.md](clients/gemini-cli.md) |
+| 其他支持 Streamable HTTP 的客户端 | [clients/other.md](clients/other.md) |
+
+想让 AI 自己装：让它读 [llms-install.md](llms-install.md)。
+
+只能填地址、填不了请求头的客户端，用 `https://api.silklinedata.com/mcp/slk_YOUR_KEY`。这个地址就是你的 key：不要发给别人，不要截图。泄露了就到 API keys 页作废它，再建一个。
 
 ## 工具
 
@@ -40,14 +90,86 @@
 | `silkline-cross-platform` | 同一个关键词在小红书、抖音、微博上各怎么说，放一张表里比 |
 | `silkline-spend` | 某次调用花了多少、为什么是空的、今天花了多少、余额还有多少 |
 
-## 示例
+## 一次对话是什么样
 
-[`examples/`](examples/) 里两个只用 Python 标准库的脚本：`export_csv.py` 把一个接口翻页导成 CSV，到条数或花费上限就停；`compare_platforms.py` 同一个关键词在三个平台各搜一次，出一张表和一个 CSV。两个都在 2026-12-07 用真实数据跑过，结果写在 [examples/README.md](examples/README.md)。
+下面是 2026-12-09 的真实返回，删短了。AI 先搜接口（免费）：
+
+```jsonc
+// search_endpoints { "query": "xiaohongshu notes search", "limit": 1 }
+{
+  "endpoints": [
+    {
+      "endpoint": "xiaohongshu/search",
+      "title": "Search notes by keyword",
+      "price_usd": { "result": "0.001200" },   // 每条 0.0012 美元
+      "min_per_page_usd": "0.015000",          // 一页最多按这个数收
+      "params": [{ "name": "keyword", "type": "string", "required": true }],
+      "returns": ["noteId", "url", "title", "description", "publishedAt", "likes", "collects", "comments", "shares"]
+      // … 还有 16 个字段
+    }
+  ]
+}
+```
+
+再调它挑中的接口，返回里写着这次收了多少：
+
+```jsonc
+// call_endpoint { "endpoint": "xiaohongshu/search", "params": { "keyword": "圣诞礼物" }, "limit": 10 }
+{
+  "meta": { "charged_usd": "0.015000", "balance_usd": "10.752240", "items": 10 },
+  "cursor": "…",
+  "data": [
+    {
+      "type": "note",
+      "noteId": "6ae8b53600000000340340c0",
+      "title": "圣诞节有没有小众一点的礼物",
+      "publishedAt": "2026-11-02T16:07:18Z",
+      "likes": 1013,
+      "collects": 449,
+      "comments": 1502,
+      "shares": 91
+      // … 正文、作者、封面、图片
+    }
+    // … 还有 9 条
+  ]
+}
+```
+
+要 100 条以上，或者接口本身只能按任务跑（比如京东评价），就开一个后台任务，`limit` 同时是花费上限：
+
+```jsonc
+// start_job { "endpoint": "jd-reviews/reviews", "params": { "items": ["100008348542"] }, "limit": 10 }
+{ "id": "job_01M9CVK3FTZ1X537MZRFF14JGD", "status": "queued", "reserved_usd": "0.140000" }
+
+// get_job { "job_id": "job_01M9CVK3FTZ1X537MZRFF14JGD" }，十秒后
+{ "status": "succeeded", "items": 10, "charged_usd": "0.100000" }
+
+// get_job { "job_id": "job_01M9CVK3FTZ1X537MZRFF14JGD", "action": "results" }
+{
+  "data": [
+    { "type": "review", "score": 5, "reviewedAt": "2023-10-12T00:08:15Z", "skuColor": "黑色", "skuSize": "128GB",
+      "text": "屏幕音效：看着舒适不疲劳，买之前还担心通话声音会不会很小，实际使用声音挺大的…", "goodRate": 96 }
+    // … 还有 9 条
+  ]
+}
+```
+
+## 示例脚本
+
+[`examples/`](examples/) 里两个只用 Python 标准库的脚本：`export_csv.py` 把一个接口翻页导成 CSV，到条数或花费上限就停；`compare_platforms.py` 同一个关键词在小红书、抖音、微博各搜一次，出一张表和一个 CSV。两个都在 2026-12-07 用真实数据跑过，结果写在 [examples/README.md](examples/README.md)。
 
 ## 收费
 
 按返回的条数收；条数少或没有时，每页最多收这个接口的每页最低价；我们这边的错误和超时不收。每个接口的价在 [ENDPOINTS.md](ENDPOINTS.md) 和[价格页](https://silklinedata.com/zh/pricing)。同一个调用再发一次会再收一次：超时了先用 `list_requests` 或控制台的 [Requests](https://silklinedata.com/requests) 页看它跑没跑。
 
+充值在[充值页](https://silklinedata.com/billing)：刷卡、Apple Pay、Google Pay 或 USDT。
+
 ## 保管好 key
 
 key 放在客户端的密钥设置或环境变量里，不要写进提示词、提交的文件或要分享的地址。本仓库所有例子都只用占位符（`slk_YOUR_KEY`、`$SILKLINE_API_KEY`）。
+
+## 链接
+
+[silklinedata.com](https://silklinedata.com) · [GitHub](https://github.com/silklinedata) · [X](https://x.com/silklinedata)
+
+如果它替你省了一个爬虫，点个 star 能让更多人找到它。
