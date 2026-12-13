@@ -210,7 +210,7 @@ Put the key in your client's secret settings or an environment variable, not in 
 
 ## Examples
 
-Two scripts in [`examples/`](examples/) that call the REST API with the same key (Python standard library only):
+One `curl` you can run before you have a key (Weibo hot search, five cached records, nothing charged), and two scripts in [`examples/`](examples/) that call the REST API with your key (Python standard library only):
 
 - `export_csv.py`: one endpoint to a CSV, paging until a record count or a spending cap.
 - `compare_platforms.py`: one keyword on Xiaohongshu, Douyin and Weibo, a table and a CSV.

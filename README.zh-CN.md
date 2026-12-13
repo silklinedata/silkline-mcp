@@ -156,7 +156,7 @@ Cursor 的按钮从环境变量 `SILKLINE_API_KEY` 读 key。VS Code 的按钮�
 
 ## 示例脚本
 
-[`examples/`](examples/) 里两个只用 Python 标准库的脚本：`export_csv.py` 把一个接口翻页导成 CSV，到条数或花费上限就停；`compare_platforms.py` 同一个关键词在小红书、抖音、微博各搜一次，出一张表和一个 CSV。两个都在 2026-12-07 用真实数据跑过，结果写在 [examples/README.md](examples/README.md)。
+还没有 key 也能先跑一条：`curl https://api.silklinedata.com/v1/demo/weibo/hot`，回微博热搜缓存的 5 条，不收钱。[`examples/`](examples/) 里两个只用 Python 标准库的脚本：`export_csv.py` 把一个接口翻页导成 CSV，到条数或花费上限就停；`compare_platforms.py` 同一个关键词在小红书、抖音、微博各搜一次，出一张表和一个 CSV。两个都在 2026-12-07 用真实数据跑过，结果写在 [examples/README.md](examples/README.md)。
 
 ## 收费
 
