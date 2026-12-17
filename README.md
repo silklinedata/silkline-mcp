@@ -196,6 +196,18 @@ Posts, videos, comments, products, reviews, rankings and creator data. The full 
 
 You pay per record; when a request returns few records or none, it is charged at most the endpoint minimum for each page it reads, possibly less, and errors or timeouts on our side are not charged.
 
+Some of the prices, as listed on 2026-12-17 (the live numbers for every endpoint are in [pricing.json](https://silklinedata.com/pricing.json)):
+
+| Endpoint | Per 1,000 records | Minimum per page | Records per page |
+|---|---|---|---|
+| Weibo hot search (`/v1/weibo/hot`) | $0.08 | $0.0025 | 50 |
+| Weibo post comments (`/v1/weibo/comments`) | $0.40 | $0.0025 | 10 |
+| Douyin video comments (`/v1/douyin/comments`) | $0.15 | $0.0008 | 10 |
+| Bilibili video comments (`/v1/bilibili/comments`) | $0.50 | $0.003 | 10 |
+| Xiaohongshu note search (`/v1/xiaohongshu/search`) | $1.20 | $0.015 | 20 |
+| Douyin video search (`/v1/douyin/search`) | $5.00 | $0.03 | 10 |
+| Taobao product search (`/v1/taobao/search`) | $6.00 | $0.04 | 10 |
+
 Each endpoint's price per record and minimum per page are in [ENDPOINTS.md](ENDPOINTS.md) and on the [pricing page](https://silklinedata.com/pricing). Asking for more records than you need costs more, so set `limit` to what you need. Sending the same call again is charged again: if a call timed out, check `list_requests` or the [Requests page](https://silklinedata.com/requests) first.
 
 Add funds on the [billing page](https://silklinedata.com/billing) by card, Apple Pay, Google Pay or USDT.
@@ -218,6 +230,8 @@ One `curl` you can run before you have a key (Weibo hot search, five cached reco
 ## What is in this repository
 
 The plugin ([`plugin/`](plugin/): manifests for Claude Code, Codex and Cursor, the MCP connection, the skills), the marketplace files that point each client at it, connection settings for other clients, the examples, the list of endpoints, and the [`server.json`](server.json) this server is registered with in the official MCP Registry as `com.silklinedata/silkline`. The server itself is hosted at `https://api.silklinedata.com/mcp`; there is nothing to run locally.
+
+Silkline Data (silklinedata.com, Silkline Data LLC) has no connection to Silkline (silkline.ai), the procurement software company.
 
 [中文说明](README.zh-CN.md)
 

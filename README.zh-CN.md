@@ -162,11 +162,25 @@ Cursor 的按钮从环境变量 `SILKLINE_API_KEY` 读 key。VS Code 的按钮�
 
 按返回的条数收；条数少或没有时，每页最多收这个接口的每页最低价；我们这边的错误和超时不收。每个接口的价在 [ENDPOINTS.md](ENDPOINTS.md) 和[价格页](https://silklinedata.com/zh/pricing)。同一个调用再发一次会再收一次：超时了先用 `list_requests` 或控制台的 [Requests](https://silklinedata.com/requests) 页看它跑没跑。
 
+部分接口的价（2026-12-17 站上所列；每个接口的实时价在 [pricing.json](https://silklinedata.com/pricing.json)）：
+
+| 接口 | 每 1,000 条 | 每页最低 | 每页条数 |
+|---|---|---|---|
+| 微博热搜（`/v1/weibo/hot`） | $0.08 | $0.0025 | 50 |
+| 微博评论（`/v1/weibo/comments`） | $0.40 | $0.0025 | 10 |
+| 抖音评论（`/v1/douyin/comments`） | $0.15 | $0.0008 | 10 |
+| B 站评论（`/v1/bilibili/comments`） | $0.50 | $0.003 | 10 |
+| 小红书笔记搜索（`/v1/xiaohongshu/search`） | $1.20 | $0.015 | 20 |
+| 抖音视频搜索（`/v1/douyin/search`） | $5.00 | $0.03 | 10 |
+| 淘宝商品搜索（`/v1/taobao/search`） | $6.00 | $0.04 | 10 |
+
 充值在[充值页](https://silklinedata.com/billing)：刷卡、Apple Pay、Google Pay 或 USDT。
 
 ## 保管好 key
 
 key 放在客户端的密钥设置或环境变量里，不要写进提示词、提交的文件或要分享的地址。本仓库所有例子都只用占位符（`slk_YOUR_KEY`、`$SILKLINE_API_KEY`）。
+
+Silkline Data（silklinedata.com，Silkline Data LLC）和做采购软件的 Silkline（silkline.ai）不是一家公司，没有任何关系。
 
 ## 链接
 
