@@ -158,6 +158,28 @@ Cursor 的按钮从环境变量 `SILKLINE_API_KEY` 读 key。VS Code 的按钮�
 
 还没有 key 也能先跑一条：`curl https://api.silklinedata.com/v1/demo/weibo/hot`，回微博热搜缓存的 5 条，不收钱。[`examples/`](examples/) 里两个只用 Python 标准库的脚本：`export_csv.py` 把一个接口翻页导成 CSV，到条数或花费上限就停；`compare_platforms.py` 同一个关键词在小红书、抖音、微博各搜一次，出一张表和一个 CSV。两个都在 2026-12-07 用真实数据跑过，结果写在 [examples/README.md](examples/README.md)。
 
+## 小红书笔记和评论
+
+小红书的官方 API 给商家用（店铺的商品、库存、订单、售后），不给笔记和评论。从搜笔记到整串评论，下面四个接口都能取，走 REST 或上面的 MCP 工具都行：
+
+| 步骤 | 接口 | 传什么 | 每 1,000 条 | 每页最低 | 每页条数 |
+|---|---|---|---|---|---|
+| 找笔记 | `/v1/xiaohongshu/search` | `keyword` | 1.20 美元 | 0.015 美元 | 20 |
+| 读整篇笔记 | `/v1/xiaohongshu/note` | `notes`（链接或编号） | 每篇 0.015 美元 | 0.010 美元 | 1 |
+| 评论 | `/v1/xiaohongshu/comments` | `notes`，可选 `includeReplies` | 1.50 美元 | 0.008 美元 | 10 |
+| 评论连同全部回复 | `/v1/xiaohongshu/replies` | `notes` | 1.50 美元 | 0.008 美元 | 9（只一页） |
+
+价格是 2026-12-18 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。笔记链接、24 位笔记编号、`xhslink.com` 分享链接都能用。
+
+```bash
+curl https://api.silklinedata.com/v1/xiaohongshu/comments \
+  -H "Authorization: Bearer $SILKLINE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"notes": ["6a9effd100000000260140a4"], "limit": 10}'
+```
+
+每条评论回一条记录（`commentId`、`parentCommentId`、`noteId`、`text`、`likes`、`replyCount`、`publishedAt` 和评论人的公开资料），用 `cursor` 取下一页。一份存下的真实返回在[接口页](https://silklinedata.com/endpoints/xiaohongshu/comments)，免费跑。
+
 ## 收费
 
 按返回的条数收；条数少或没有时，每页最多收这个接口的每页最低价；我们这边的错误和超时不收。每个接口的价在 [ENDPOINTS.md](ENDPOINTS.md) 和[价格页](https://silklinedata.com/zh/pricing)。同一个调用再发一次会再收一次：超时了先用 `list_requests` 或控制台的 [Requests](https://silklinedata.com/requests) 页看它跑没跑。

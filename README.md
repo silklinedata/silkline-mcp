@@ -192,6 +192,28 @@ If you use one or two platforms and want each of their endpoints as its own tool
 
 Posts, videos, comments, products, reviews, rankings and creator data. The full list with prices is in [ENDPOINTS.md](ENDPOINTS.md); the live list is whatever `search_endpoints` returns.
 
+## Xiaohongshu notes and comments
+
+Xiaohongshu's official API is for merchants (a store's products, stock, orders and after-sales); it does not hand out notes or comments. Four endpoints cover that, from search to full comment threads, over REST or the MCP tools above:
+
+| Step | Endpoint | Send | Per 1,000 records | Minimum per page | Records per page |
+|---|---|---|---|---|---|
+| Find notes | `/v1/xiaohongshu/search` | `keyword` | $1.20 | $0.015 | 20 |
+| Read a note in full | `/v1/xiaohongshu/note` | `notes` (links or IDs) | $0.015 per note | $0.010 | 1 |
+| Comments | `/v1/xiaohongshu/comments` | `notes`, optional `includeReplies` | $1.50 | $0.008 | 10 |
+| Comments with every reply | `/v1/xiaohongshu/replies` | `notes` | $1.50 | $0.008 | 9 (one page) |
+
+Prices as listed on 2026-12-18; the live ones are in [pricing.json](https://silklinedata.com/pricing.json). A note link works as well as its 24-character ID, and so does an `xhslink.com` share link.
+
+```bash
+curl https://api.silklinedata.com/v1/xiaohongshu/comments \
+  -H "Authorization: Bearer $SILKLINE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"notes": ["6a9effd100000000260140a4"], "limit": 10}'
+```
+
+Each comment comes back as one record (`commentId`, `parentCommentId`, `noteId`, `text`, `likes`, `replyCount`, `publishedAt` and the commenter's public profile), and `cursor` fetches the next page. A stored real answer, free to run, is on the [endpoint page](https://silklinedata.com/endpoints/xiaohongshu/comments).
+
 ## Pricing
 
 You pay per record; when a request returns few records or none, it is charged at most the endpoint minimum for each page it reads, possibly less, and errors or timeouts on our side are not charged.
