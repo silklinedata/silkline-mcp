@@ -200,10 +200,10 @@ Xiaohongshu's official API is for merchants (a store's products, stock, orders a
 |---|---|---|---|---|---|
 | Find notes | `/v1/xiaohongshu/search` | `keyword` | $1.20 | $0.015 | 20 |
 | Read a note in full | `/v1/xiaohongshu/note` | `notes` (links or IDs) | $0.015 per note | $0.010 | 1 |
-| Comments | `/v1/xiaohongshu/comments` | `notes`, optional `includeReplies` | $1.50 | $0.008 | 10 |
+| Comments | `/v1/xiaohongshu/comments` | `notes`, optional `includeReplies` | $0.80 | $0.005 | 10 |
 | Comments with every reply | `/v1/xiaohongshu/replies` | `notes` | $1.50 | $0.008 | 9 (one page) |
 
-Prices as listed on 2026-12-18; the live ones are in [pricing.json](https://silklinedata.com/pricing.json). A note link works as well as its 24-character ID, and so does an `xhslink.com` share link.
+Prices as listed on 2026-12-19; the live ones are in [pricing.json](https://silklinedata.com/pricing.json). A note link works as well as its 24-character ID, and so does an `xhslink.com` share link.
 
 ```bash
 curl https://api.silklinedata.com/v1/xiaohongshu/comments \
@@ -214,11 +214,35 @@ curl https://api.silklinedata.com/v1/xiaohongshu/comments \
 
 Each comment comes back as one record (`commentId`, `parentCommentId`, `noteId`, `text`, `likes`, `replyCount`, `publishedAt` and the commenter's public profile), and `cursor` fetches the next page. A stored real answer, free to run, is on the [endpoint page](https://silklinedata.com/endpoints/xiaohongshu/comments).
 
+## Douyin videos, comments and creators
+
+Douyin's official API reads data only for users who log in to your app and authorise it, and its keyword search is a special permission limited to terms tied to your own business that returns only the last day's videos ([details](https://silklinedata.com/platforms/douyin)). These endpoints take any public video, comment thread or creator, per record, over REST or the MCP tools above:
+
+| Step | Endpoint | Send | Price | Minimum per page | Records per page |
+|---|---|---|---|---|---|
+| Find videos | `/v1/douyin/search` | `keyword` | $5.00 per 1,000 | $0.03 | 10 |
+| One video in full | `/v1/douyin/video` | `videos` (links or IDs) | $0.0025 per video | $0.0015 if not found | 1 |
+| Comments | `/v1/douyin/comments` | `videos`, optional `includeReplies` | $0.15 per 1,000 | $0.0008 | 10 |
+| A creator's videos | `/v1/douyin/creator` | `creators` (profile links or `sec_uid`) | $0.25 per 1,000 | $0.0015 | 10 |
+
+Prices as listed on 2026-12-19; the live ones are in [pricing.json](https://silklinedata.com/pricing.json).
+
+Because you pay per record and not per call, the page size does not change the bill: 1,000 comments on one video are 100 pages of 10, and each page costs 10 × $0.00015 = $0.0015, above the $0.0008 minimum, so the 1,000 cost $0.15. A video with only 3 comments costs the minimum, $0.0008.
+
+```bash
+curl https://api.silklinedata.com/v1/douyin/comments \
+  -H "Authorization: Bearer $SILKLINE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"videos": ["7652213670639231729"], "limit": 10}'
+```
+
+Each comment comes back as one record (`commentId`, `awemeId`, `parentCommentId`, `text`, `likeCount`, `replyCount`, `createdAt`, `isPinned` and the commenter's public profile), and `cursor` fetches the next page. A video link, a `v.douyin.com` share link or the numeric ID all work. A stored real answer, free to run, is on the [endpoint page](https://silklinedata.com/endpoints/douyin/comments).
+
 ## Pricing
 
-You pay per record; when a request returns few records or none, it is charged at most the endpoint minimum for each page it reads, possibly less, and errors or timeouts on our side are not charged.
+You pay for the records delivered or the endpoint minimum for each page, whichever is more; an item that is looked up and has nothing there pays the endpoint's nothing-found price, and timeouts and errors, on our side or the platform's, are not charged.
 
-Some of the prices, as listed on 2026-12-17 (the live numbers for every endpoint are in [pricing.json](https://silklinedata.com/pricing.json)):
+Some of the prices, as listed on 2026-12-19 (the live numbers for every endpoint are in [pricing.json](https://silklinedata.com/pricing.json)):
 
 | Endpoint | Per 1,000 records | Minimum per page | Records per page |
 |---|---|---|---|
@@ -226,13 +250,14 @@ Some of the prices, as listed on 2026-12-17 (the live numbers for every endpoint
 | Weibo post comments (`/v1/weibo/comments`) | $0.40 | $0.0025 | 10 |
 | Douyin video comments (`/v1/douyin/comments`) | $0.15 | $0.0008 | 10 |
 | Bilibili video comments (`/v1/bilibili/comments`) | $0.50 | $0.003 | 10 |
+| Xiaohongshu note comments (`/v1/xiaohongshu/comments`) | $0.80 | $0.005 | 10 |
 | Xiaohongshu note search (`/v1/xiaohongshu/search`) | $1.20 | $0.015 | 20 |
 | Douyin video search (`/v1/douyin/search`) | $5.00 | $0.03 | 10 |
 | Taobao product search (`/v1/taobao/search`) | $6.00 | $0.04 | 10 |
 
 Each endpoint's price per record and minimum per page are in [ENDPOINTS.md](ENDPOINTS.md) and on the [pricing page](https://silklinedata.com/pricing). Asking for more records than you need costs more, so set `limit` to what you need. Sending the same call again is charged again: if a call timed out, check `list_requests` or the [Requests page](https://silklinedata.com/requests) first.
 
-Add funds on the [billing page](https://silklinedata.com/billing) by card, Apple Pay, Google Pay or USDT.
+Add funds on the [billing page](https://silklinedata.com/billing) by card, Apple Pay, Google Pay, WeChat Pay, Alipay or USDT. Each top-up adds a payment fee of 5% plus $0.50, the same whichever way you pay, shown before you pay.
 
 ## Errors
 

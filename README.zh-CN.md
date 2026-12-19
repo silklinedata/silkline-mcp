@@ -166,10 +166,10 @@ Cursor 的按钮从环境变量 `SILKLINE_API_KEY` 读 key。VS Code 的按钮�
 |---|---|---|---|---|---|
 | 找笔记 | `/v1/xiaohongshu/search` | `keyword` | 1.20 美元 | 0.015 美元 | 20 |
 | 读整篇笔记 | `/v1/xiaohongshu/note` | `notes`（链接或编号） | 每篇 0.015 美元 | 0.010 美元 | 1 |
-| 评论 | `/v1/xiaohongshu/comments` | `notes`，可选 `includeReplies` | 1.50 美元 | 0.008 美元 | 10 |
+| 评论 | `/v1/xiaohongshu/comments` | `notes`，可选 `includeReplies` | 0.80 美元 | 0.005 美元 | 10 |
 | 评论连同全部回复 | `/v1/xiaohongshu/replies` | `notes` | 1.50 美元 | 0.008 美元 | 9（只一页） |
 
-价格是 2026-12-18 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。笔记链接、24 位笔记编号、`xhslink.com` 分享链接都能用。
+价格是 2026-12-19 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。笔记链接、24 位笔记编号、`xhslink.com` 分享链接都能用。
 
 ```bash
 curl https://api.silklinedata.com/v1/xiaohongshu/comments \
@@ -180,11 +180,35 @@ curl https://api.silklinedata.com/v1/xiaohongshu/comments \
 
 每条评论回一条记录（`commentId`、`parentCommentId`、`noteId`、`text`、`likes`、`replyCount`、`publishedAt` 和评论人的公开资料），用 `cursor` 取下一页。一份存下的真实返回在[接口页](https://silklinedata.com/endpoints/xiaohongshu/comments)，免费跑。
 
+## 抖音视频、评论和达人
+
+抖音的官方 API 只能读登录你的应用并授权的用户的数据；关键词搜索是特殊权限，只能申请和自身业务相关的词，只返回最近 1 天的视频（[详见](https://silklinedata.com/zh/platforms/douyin)）。下面这几个接口能取任何公开的视频、评论和达人，按条收，走 REST 或上面的 MCP 工具都行：
+
+| 步骤 | 接口 | 传什么 | 价 | 每页最低 | 每页条数 |
+|---|---|---|---|---|---|
+| 找视频 | `/v1/douyin/search` | `keyword` | 每 1,000 条 5.00 美元 | 0.03 美元 | 10 |
+| 读一条视频的全部信息 | `/v1/douyin/video` | `videos`（链接或编号） | 每条 0.0025 美元 | 查不到收 0.0015 美元 | 1 |
+| 评论 | `/v1/douyin/comments` | `videos`，可选 `includeReplies` | 每 1,000 条 0.15 美元 | 0.0008 美元 | 10 |
+| 达人的视频 | `/v1/douyin/creator` | `creators`（主页链接或 `sec_uid`） | 每 1,000 条 0.25 美元 | 0.0015 美元 | 10 |
+
+价格是 2026-12-19 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。
+
+按条收、不按调用次数收，所以每页几条不影响花多少：一条视频的 1,000 条评论是 100 页、每页 10 条，每页 10 × 0.00015 = 0.0015 美元，高于每页最低 0.0008 美元，1,000 条一共 0.15 美元；只有 3 条评论的视频收每页最低 0.0008 美元。
+
+```bash
+curl https://api.silklinedata.com/v1/douyin/comments \
+  -H "Authorization: Bearer $SILKLINE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"videos": ["7652213670639231729"], "limit": 10}'
+```
+
+每条评论回一条记录（`commentId`、`awemeId`、`parentCommentId`、`text`、`likeCount`、`replyCount`、`createdAt`、`isPinned` 和评论人的公开资料），用 `cursor` 取下一页。视频链接、`v.douyin.com` 分享链接、数字编号都能用。一份存下的真实返回在[接口页](https://silklinedata.com/endpoints/douyin/comments)，免费跑。
+
 ## 收费
 
-按返回的条数收；条数少或没有时，每页最多收这个接口的每页最低价；我们这边的错误和超时不收。每个接口的价在 [ENDPOINTS.md](ENDPOINTS.md) 和[价格页](https://silklinedata.com/zh/pricing)。同一个调用再发一次会再收一次：超时了先用 `list_requests` 或控制台的 [Requests](https://silklinedata.com/requests) 页看它跑没跑。
+按返回的条数和每页最低价取高的收；查了没有的，收这个接口的「查无结果」价；超时和出错，不管是我们这边还是平台那边，都不收。每个接口的价在 [ENDPOINTS.md](ENDPOINTS.md) 和[价格页](https://silklinedata.com/zh/pricing)。同一个调用再发一次会再收一次：超时了先用 `list_requests` 或控制台的 [Requests](https://silklinedata.com/requests) 页看它跑没跑。
 
-部分接口的价（2026-12-17 站上所列；每个接口的实时价在 [pricing.json](https://silklinedata.com/pricing.json)）：
+部分接口的价（2026-12-19 站上所列；每个接口的实时价在 [pricing.json](https://silklinedata.com/pricing.json)）：
 
 | 接口 | 每 1,000 条 | 每页最低 | 每页条数 |
 |---|---|---|---|
@@ -192,11 +216,12 @@ curl https://api.silklinedata.com/v1/xiaohongshu/comments \
 | 微博评论（`/v1/weibo/comments`） | $0.40 | $0.0025 | 10 |
 | 抖音评论（`/v1/douyin/comments`） | $0.15 | $0.0008 | 10 |
 | B 站评论（`/v1/bilibili/comments`） | $0.50 | $0.003 | 10 |
+| 小红书评论（`/v1/xiaohongshu/comments`） | $0.80 | $0.005 | 10 |
 | 小红书笔记搜索（`/v1/xiaohongshu/search`） | $1.20 | $0.015 | 20 |
 | 抖音视频搜索（`/v1/douyin/search`） | $5.00 | $0.03 | 10 |
 | 淘宝商品搜索（`/v1/taobao/search`） | $6.00 | $0.04 | 10 |
 
-充值在[充值页](https://silklinedata.com/billing)：刷卡、Apple Pay、Google Pay 或 USDT。
+充值在[充值页](https://silklinedata.com/billing)：刷卡、Apple Pay、Google Pay、微信支付、支付宝或 USDT。每次充值另加 5% + 0.50 美元的支付手续费，哪种付法都一样，付之前会显示。
 
 ## 保管好 key
 
