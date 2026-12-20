@@ -198,12 +198,12 @@ Xiaohongshu's official API is for merchants (a store's products, stock, orders a
 
 | Step | Endpoint | Send | Per 1,000 records | Minimum per page | Records per page |
 |---|---|---|---|---|---|
-| Find notes | `/v1/xiaohongshu/search` | `keyword` | $1.20 | $0.015 | 20 |
+| Find notes | `/v1/xiaohongshu/search` | `keyword` | $0.80 | $0.010 | 20 |
 | Read a note in full | `/v1/xiaohongshu/note` | `notes` (links or IDs) | $0.015 per note | $0.010 | 1 |
-| Comments | `/v1/xiaohongshu/comments` | `notes`, optional `includeReplies` | $0.80 | $0.005 | 10 |
+| Comments | `/v1/xiaohongshu/comments` | `notes`, optional `includeReplies` | $1.00 | $0.006 | 10 |
 | Comments with every reply | `/v1/xiaohongshu/replies` | `notes` | $1.50 | $0.008 | 9 (one page) |
 
-Prices as listed on 2026-12-19; the live ones are in [pricing.json](https://silklinedata.com/pricing.json). A note link works as well as its 24-character ID, and so does an `xhslink.com` share link.
+Prices as listed on 2026-12-20; the live ones are in [pricing.json](https://silklinedata.com/pricing.json). A note link works as well as its 24-character ID, and so does an `xhslink.com` share link.
 
 ```bash
 curl https://api.silklinedata.com/v1/xiaohongshu/comments \
@@ -238,11 +238,34 @@ curl https://api.silklinedata.com/v1/douyin/comments \
 
 Each comment comes back as one record (`commentId`, `awemeId`, `parentCommentId`, `text`, `likeCount`, `replyCount`, `createdAt`, `isPinned` and the commenter's public profile), and `cursor` fetches the next page. A video link, a `v.douyin.com` share link or the numeric ID all work. A stored real answer, free to run, is on the [endpoint page](https://silklinedata.com/endpoints/douyin/comments).
 
+## Weibo hot search, post search and comments
+
+Weibo's official API works through users who authorise your app: their timeline, the accounts they follow, posting for them. Topic search is an advanced interface you apply for separately; keyword search, historical data and a post's full comments sit in the commercial data API for businesses, partly paid ([details](https://silklinedata.com/platforms/weibo)). These endpoints take any public hot search board, post or comment thread, per record, over REST or the MCP tools above:
+
+| Step | Endpoint | Send | Price | Minimum per page | Records per page |
+|---|---|---|---|---|---|
+| Hot search board | `/v1/weibo/hot` | nothing | $0.08 per 1,000 | $0.0025 | 50 |
+| Search posts by keyword | `/v1/weibo/search` | `keyword` | $0.25 per 1,000 | $0.0015 | 10 |
+| Comments | `/v1/weibo/comments` | `posts` (links or IDs), optional `includeReplies` | $0.40 per 1,000 | $0.0025 | 10 |
+
+Prices as listed on 2026-12-20; the live ones are in [pricing.json](https://silklinedata.com/pricing.json).
+
+You pay per record, not per call: one page of the hot search board is 50 rows, 50 × $0.00008 = $0.004, so taking it every hour for a day (24 calls) costs $0.096. 1,000 comments on one post are 100 pages of 10 at 10 × $0.0004 = $0.004 each, $0.40 in all; a post with only 3 comments costs the $0.0025 minimum.
+
+```bash
+curl https://api.silklinedata.com/v1/weibo/search \
+  -H "Authorization: Bearer $SILKLINE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"keyword": "特斯拉", "limit": 10}'
+```
+
+Each post comes back as one record (`postId`, `mblogid`, `url`, `text`, `authorName`, `authorId`, `authorIpLocation`, `publishedAt`, `reposts`, `comments`, `likes`, and `videoPlays`, `videoUrl` when it has a video), and `cursor` fetches the next page. For a date range use `/v1/weibo/advancedSearch`. No key yet? `curl https://api.silklinedata.com/v1/demo/weibo/hot` returns 5 cached hot search rows, free.
+
 ## Pricing
 
 You pay for the records delivered or the endpoint minimum for each page, whichever is more; an item that is looked up and has nothing there pays the endpoint's nothing-found price, and timeouts and errors, on our side or the platform's, are not charged.
 
-Some of the prices, as listed on 2026-12-19 (the live numbers for every endpoint are in [pricing.json](https://silklinedata.com/pricing.json)):
+Some of the prices, as listed on 2026-12-20 (the live numbers for every endpoint are in [pricing.json](https://silklinedata.com/pricing.json)):
 
 | Endpoint | Per 1,000 records | Minimum per page | Records per page |
 |---|---|---|---|
@@ -250,8 +273,8 @@ Some of the prices, as listed on 2026-12-19 (the live numbers for every endpoint
 | Weibo post comments (`/v1/weibo/comments`) | $0.40 | $0.0025 | 10 |
 | Douyin video comments (`/v1/douyin/comments`) | $0.15 | $0.0008 | 10 |
 | Bilibili video comments (`/v1/bilibili/comments`) | $0.50 | $0.003 | 10 |
-| Xiaohongshu note comments (`/v1/xiaohongshu/comments`) | $0.80 | $0.005 | 10 |
-| Xiaohongshu note search (`/v1/xiaohongshu/search`) | $1.20 | $0.015 | 20 |
+| Xiaohongshu note comments (`/v1/xiaohongshu/comments`) | $1.00 | $0.006 | 10 |
+| Xiaohongshu note search (`/v1/xiaohongshu/search`) | $0.80 | $0.010 | 20 |
 | Douyin video search (`/v1/douyin/search`) | $5.00 | $0.03 | 10 |
 | Taobao product search (`/v1/taobao/search`) | $6.00 | $0.04 | 10 |
 
