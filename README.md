@@ -334,4 +334,6 @@ Silkline Data (silklinedata.com, Silkline Data LLC) has no connection to Silklin
 
 [silklinedata.com](https://silklinedata.com) · [GitHub](https://github.com/silklinedata) · [X](https://x.com/silklinedata)
 
+Without an agent: the same API from code with [silkline for Python](https://github.com/silklinedata/silkline-python) and [silkline for Node.js](https://github.com/silklinedata/silkline-node). Free data: China's five hot lists in English, one CSV a day, in [china-trending-daily](https://github.com/silklinedata/china-trending-daily).
+
 If this saves you a scraper, a star helps other people find it.
