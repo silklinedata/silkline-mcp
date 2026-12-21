@@ -227,6 +227,31 @@ curl https://api.silklinedata.com/v1/weibo/search \
 
 每条微博回一条记录（`postId`、`mblogid`、`url`、`text`、`authorName`、`authorId`、`authorIpLocation`、`publishedAt`、`reposts`、`comments`、`likes`，带视频的还有 `videoPlays`、`videoUrl`），用 `cursor` 取下一页。要加日期范围用 `/v1/weibo/advancedSearch`。还没有 key 可以先跑 `curl https://api.silklinedata.com/v1/demo/weibo/hot`，回热搜缓存的 5 条，不收钱。
 
+## 淘宝、京东的商品和评价
+
+淘宝官方开放的商品搜索是淘宝客那一套，给推广淘宝商品的人用；卖家接口只管卖家自己的店，评价接口只给授权卖家自己的评价、往回 180 天（[详见](https://silklinedata.com/zh/platforms/taobao)）。京东商家开放平台管的是卖家自己的商品和订单，关键词查询要单独申请、数据只能用来推广京东商品，我们没找到能读任意商品全部买家评价的官方接口（[详见](https://silklinedata.com/zh/platforms/jd)）。下面这几个接口能取任何公开的商品和评价，按条收，不用卖家授权：
+
+| 步骤 | 接口 | 传什么 | 价 | 每页最低 | 每页条数 |
+|---|---|---|---|---|---|
+| 搜淘宝 | `/v1/taobao/search` | `keywords`，可选 `sort`、`tmallOnly`、`minPrice`、`maxPrice` | 每 1,000 条 6 美元 | 0.04 美元 | 10 |
+| 淘宝商品详情 | `/v1/taobao/product` | `items`（编号或链接） | 每个商品 0.05 美元 | 0.03 美元 | 1 |
+| 淘宝买家评价 | `/v1/taobao/reviews` | `items` | 每 1,000 条 6 美元 | 0.04 美元 | 10 |
+| 搜京东 | `/v1/jd/search` | `keywords`，可选 `sort`、`brand`、`minPrice`、`maxPrice` | 每 1,000 条 5 美元 | 0.03 美元 | 10 |
+| 京东买家评价 | `/v1/jd/reviews/jobs`（任务） | `items`，可选 `maxResultsPerItem`、`sinceDate` | 每 1,000 条 10 美元 | 0.04 美元 | 7 |
+
+价格是 2026-12-21 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。这五个里除了搜京东能用试用额度，其余要充值后的余额（10 美元起充）。
+
+按条收，每个商品的每一页至少收每页最低：一个关键词搜淘宝 100 条是 10 页、每页 10 × 0.006 = 0.06 美元，一共 0.60 美元；一个淘宝商品取 100 条评价也是 0.60 美元，只有 3 条评价的商品收每页最低 0.04 美元。京东评价 70 条是 10 页、每页 7 × 0.01 = 0.07 美元，一共 0.70 美元。
+
+```bash
+curl https://api.silklinedata.com/v1/taobao/reviews \
+  -H "Authorization: Bearer $SILKLINE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"items": ["672400567264"], "limit": 10}'
+```
+
+每条评价回一条记录（`reviewId`、`productId`、`text`、`rating`、`reviewedAt`、`sku`、`imageUrls`、`likeCount`、`followUpText`、`reviewerNickname` 等），用 `cursor` 取下一页。京东评价只能走任务：`POST /v1/jd/reviews/jobs`，传 `{"items": ["100008348542"], "limit": 7}`，跑完后读 `GET /v1/jobs/{id}/results`；每条带 `score`、`skuColor`、`skuSize`、`followUpText`、`shopReply` 和商品的 `goodRate`。
+
 ## 收费
 
 按返回的条数和每页最低价取高的收；查了没有的，收这个接口的「查无结果」价；超时和出错，不管是我们这边还是平台那边，都不收。每个接口的价在 [ENDPOINTS.md](ENDPOINTS.md) 和[价格页](https://silklinedata.com/zh/pricing)。同一个调用再发一次会再收一次：超时了先用 `list_requests` 或控制台的 [Requests](https://silklinedata.com/requests) 页看它跑没跑。

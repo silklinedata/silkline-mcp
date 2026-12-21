@@ -261,6 +261,31 @@ curl https://api.silklinedata.com/v1/weibo/search \
 
 Each post comes back as one record (`postId`, `mblogid`, `url`, `text`, `authorName`, `authorId`, `authorIpLocation`, `publishedAt`, `reposts`, `comments`, `likes`, and `videoPlays`, `videoUrl` when it has a video), and `cursor` fetches the next page. For a date range use `/v1/weibo/advancedSearch`. No key yet? `curl https://api.silklinedata.com/v1/demo/weibo/hot` returns 5 cached hot search rows, free.
 
+## Taobao and JD products and reviews
+
+Taobao's official product search is the affiliate one, for people promoting Taobao items; its seller interfaces cover only the seller's own shop, and its rating API only the authorising seller's own ratings, back 180 days ([details](https://silklinedata.com/platforms/taobao)). JD's merchant platform covers a seller's own products and orders, its keyword query needs a separate application and may only be used to promote JD products, and we found no official interface that reads the full buyer review list of any product ([details](https://silklinedata.com/platforms/jd)). These endpoints take any public listing, per record, with no seller authorisation:
+
+| Step | Endpoint | Send | Price | Minimum per page | Records per page |
+|---|---|---|---|---|---|
+| Search Taobao | `/v1/taobao/search` | `keywords`, optional `sort`, `tmallOnly`, `minPrice`, `maxPrice` | $6 per 1,000 | $0.04 | 10 |
+| Taobao product details | `/v1/taobao/product` | `items` (IDs or links) | $0.05 per product | $0.03 | 1 |
+| Taobao buyer reviews | `/v1/taobao/reviews` | `items` | $6 per 1,000 | $0.04 | 10 |
+| Search JD | `/v1/jd/search` | `keywords`, optional `sort`, `brand`, `minPrice`, `maxPrice` | $5 per 1,000 | $0.03 | 10 |
+| JD buyer reviews | `/v1/jd/reviews/jobs` (job) | `items`, optional `maxResultsPerItem`, `sinceDate` | $10 per 1,000 | $0.04 | 7 |
+
+Prices as listed on 2026-12-21; the live ones are in [pricing.json](https://silklinedata.com/pricing.json). These five need a paid balance (top up from $10), except JD search, which the trial credit also covers.
+
+You pay per record, and each page of each item costs at least the minimum: 100 Taobao results for one keyword are 10 pages of 10 × $0.006 = $0.06, $0.60 in all; 100 reviews of one Taobao item are also $0.60, while an item with 3 reviews costs the $0.04 minimum. 70 JD reviews are 10 pages of 7 × $0.01 = $0.07, $0.70 in all.
+
+```bash
+curl https://api.silklinedata.com/v1/taobao/reviews \
+  -H "Authorization: Bearer $SILKLINE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"items": ["672400567264"], "limit": 10}'
+```
+
+Each review comes back as one record (`reviewId`, `productId`, `text`, `rating`, `reviewedAt`, `sku`, `imageUrls`, `likeCount`, `followUpText`, `reviewerNickname` and more), and `cursor` fetches the next page. JD reviews run only as a job: `POST /v1/jd/reviews/jobs` with `{"items": ["100008348542"], "limit": 7}`, then read `GET /v1/jobs/{id}/results` when it has finished; each record carries `score`, `skuColor`, `skuSize`, `followUpText`, `shopReply` and the product's `goodRate`.
+
 ## Pricing
 
 You pay for the records delivered or the endpoint minimum for each page, whichever is more; an item that is looked up and has nothing there pays the endpoint's nothing-found price, and timeouts and errors, on our side or the platform's, are not charged.
