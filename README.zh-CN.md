@@ -227,6 +227,31 @@ curl https://api.silklinedata.com/v1/weibo/search \
 
 每条微博回一条记录（`postId`、`mblogid`、`url`、`text`、`authorName`、`authorId`、`authorIpLocation`、`publishedAt`、`reposts`、`comments`、`likes`，带视频的还有 `videoPlays`、`videoUrl`），用 `cursor` 取下一页。要加日期范围用 `/v1/weibo/advancedSearch`。还没有 key 可以先跑 `curl https://api.silklinedata.com/v1/demo/weibo/hot`，回热搜缓存的 5 条，不收钱。
 
+## B 站视频、评论、弹幕和字幕
+
+B 站的官方 API 替授权你应用的 UP 主办事：他的账号、他自己的视频和这些视频的数据。接入要有营业执照的公司，别的 UP 主的视频和评论取不到（[详见](https://silklinedata.com/zh/platforms/bilibili/official-api)）。下面这几个接口能取任何公开的视频，走 REST 或上面的 MCP 工具都行：
+
+| 步骤 | 接口 | 传什么 | 价 | 每页最低 | 每页条数 |
+|---|---|---|---|---|---|
+| 搜视频 | `/v1/bilibili/search` | `keyword`，可选 `searchOrder` | 每 1,000 条 0.30 美元 | 0.004 美元 | 20 |
+| 读一条视频的全部信息 | `/v1/bilibili/video` | `videos`（链接、BV 号或 b23.tv 短链） | 每条 0.0025 美元 | 查不到收 0.0015 美元 | 1 |
+| 评论 | `/v1/bilibili/comments` | `videos`，可选 `includeReplies` | 每 1,000 条 0.50 美元 | 0.003 美元 | 10 |
+| 弹幕 | `/v1/bilibili/danmaku` | `videos` | 每 1,000 条 0.30 美元 | 0.003 美元 | 15 |
+| 带时间的字幕 | `/v1/bilibili/subtitles` | `videos`，可选 `subtitleLanguage` | 每条视频 0.004 美元 | 查不到收 0.0025 美元 | 1 |
+
+价格是 2026-12-23 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。
+
+按条收、不按调用次数收：一条视频的 1,000 条评论是 100 页、每页 10 × 0.0005 = 0.005 美元，一共 0.50 美元；只有 3 条评论的视频收每页最低 0.003 美元。弹幕每条视频最多取 1,200 条，是 0.36 美元。
+
+```bash
+curl https://api.silklinedata.com/v1/bilibili/comments \
+  -H "Authorization: Bearer $SILKLINE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"videos": ["BV1hD4y1X7Rm"], "limit": 10}'
+```
+
+每条评论回一条记录（`commentId`、`parentCommentId`、`bvid`、`text`、`likes`、`replyCount`、`publishedAt` 和评论人的公开资料），用 `cursor` 取下一页。视频记录里有播放 `views`、点赞 `likes`、投币 `coins`、收藏 `favorites`、分享 `shares`、评论数 `comments`、弹幕数 `danmaku`、标签 `tags` 和时长 `durationSeconds`；弹幕记录里有 `text` 和它出现在第几秒 `timeSeconds`。要一条评论下的全部回复用 `/v1/bilibili/replies`。还没有 key 可以先跑 `curl https://api.silklinedata.com/v1/demo/bilibili/search`，回一份存好的搜索结果，不收钱。
+
 ## 淘宝、京东的商品和评价
 
 淘宝官方开放的商品搜索是淘宝客那一套，给推广淘宝商品的人用；卖家接口只管卖家自己的店，评价接口只给授权卖家自己的评价、往回 180 天（[详见](https://silklinedata.com/zh/platforms/taobao)）。京东商家开放平台管的是卖家自己的商品和订单，关键词查询要单独申请、数据只能用来推广京东商品，我们没找到能读任意商品全部买家评价的官方接口（[详见](https://silklinedata.com/zh/platforms/jd)）。下面这几个接口能取任何公开的商品和评价，按条收，不用卖家授权：

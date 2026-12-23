@@ -261,6 +261,31 @@ curl https://api.silklinedata.com/v1/weibo/search \
 
 Each post comes back as one record (`postId`, `mblogid`, `url`, `text`, `authorName`, `authorId`, `authorIpLocation`, `publishedAt`, `reposts`, `comments`, `likes`, and `videoPlays`, `videoUrl` when it has a video), and `cursor` fetches the next page. For a date range use `/v1/weibo/advancedSearch`. No key yet? `curl https://api.silklinedata.com/v1/demo/weibo/hot` returns 5 cached hot search rows, free.
 
+## Bilibili videos, comments, danmaku and subtitles
+
+Bilibili's official API acts for uploaders who authorise your app: their account, their own videos and those videos' figures. Joining takes a company with a business licence, and other uploaders' videos and comments are out of reach ([details](https://silklinedata.com/platforms/bilibili/official-api)). These endpoints take any public video, over REST or the MCP tools above:
+
+| Step | Endpoint | Send | Price | Minimum per page | Records per page |
+|---|---|---|---|---|---|
+| Search videos | `/v1/bilibili/search` | `keyword`, optional `searchOrder` | $0.30 per 1,000 | $0.004 | 20 |
+| One video in full | `/v1/bilibili/video` | `videos` (links, BV IDs or b23.tv links) | $0.0025 per video | $0.0015 if not found | 1 |
+| Comments | `/v1/bilibili/comments` | `videos`, optional `includeReplies` | $0.50 per 1,000 | $0.003 | 10 |
+| Danmaku (on-screen comments) | `/v1/bilibili/danmaku` | `videos` | $0.30 per 1,000 | $0.003 | 15 |
+| Subtitles with timings | `/v1/bilibili/subtitles` | `videos`, optional `subtitleLanguage` | $0.004 per video | $0.0025 if not found | 1 |
+
+Prices as listed on 2026-12-23; the live ones are in [pricing.json](https://silklinedata.com/pricing.json).
+
+You pay per record, not per call: 1,000 comments on one video are 100 pages of 10 at 10 × $0.0005 = $0.005 each, $0.50 in all; a video with only 3 comments costs the $0.003 minimum. Danmaku stop at 1,200 per video, which is $0.36.
+
+```bash
+curl https://api.silklinedata.com/v1/bilibili/comments \
+  -H "Authorization: Bearer $SILKLINE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"videos": ["BV1hD4y1X7Rm"], "limit": 10}'
+```
+
+Each comment comes back as one record (`commentId`, `parentCommentId`, `bvid`, `text`, `likes`, `replyCount`, `publishedAt` and the commenter's public profile), and `cursor` fetches the next page. A video record carries `views`, `likes`, `coins`, `favorites`, `shares`, `comments`, `danmaku`, `tags` and `durationSeconds`; a danmaku record has its `text` and `timeSeconds`, the second of the video it appears at. For every reply under one comment use `/v1/bilibili/replies`. No key yet? `curl https://api.silklinedata.com/v1/demo/bilibili/search` returns a stored search answer, free.
+
 ## Taobao and JD products and reviews
 
 Taobao's official product search is the affiliate one, for people promoting Taobao items; its seller interfaces cover only the seller's own shop, and its rating API only the authorising seller's own ratings, back 180 days ([details](https://silklinedata.com/platforms/taobao)). JD's merchant platform covers a seller's own products and orders, its keyword query needs a separate application and may only be used to promote JD products, and we found no official interface that reads the full buyer review list of any product ([details](https://silklinedata.com/platforms/jd)). These endpoints take any public listing, per record, with no seller authorisation:

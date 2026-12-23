@@ -1,6 +1,6 @@
 # Endpoints
 
-327 endpoints on 35 platforms, as listed on 2026-12-20. The live list, with every parameter, is what the `search_endpoints` tool returns and what [silklinedata.com/pricing](https://silklinedata.com/pricing) shows; when this file and the live list differ, the live list is right.
+329 endpoints on 35 platforms, as listed on 2026-12-23. The live list, with every parameter, is what the `search_endpoints` tool returns and what [silklinedata.com/pricing](https://silklinedata.com/pricing) shows; when this file and the live list differ, the live list is right.
 
 Call any of them through the MCP server with `call_endpoint` and the endpoint id, for example `{"endpoint": "xiaohongshu/search", "params": {"keyword": "coffee"}}`.
 
@@ -10,8 +10,8 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 |---|---:|
 | [Weibo](#weibo) | 23 |
 | [Douyin](#douyin) | 20 |
+| [TikTok](#tiktok) | 20 |
 | [WeChat](#wechat) | 20 |
-| [TikTok](#tiktok) | 19 |
 | [Zhihu](#zhihu) | 19 |
 | [Douyin Analytics](#douyin-analytics) | 18 |
 | [Instagram](#instagram) | 18 |
@@ -19,7 +19,7 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 | [Xiaohongshu (RedNote)](#xiaohongshu-rednote) | 17 |
 | [X (Twitter)](#x-twitter) | 16 |
 | [Xingtu (Douyin)](#xingtu-douyin) | 16 |
-| [YouTube](#youtube) | 13 |
+| [YouTube](#youtube) | 14 |
 | [Pugongying (Xiaohongshu)](#pugongying-xiaohongshu) | 9 |
 | [Huahuo](#huahuo) | 8 |
 | [Kuaishou](#kuaishou) | 8 |
@@ -86,7 +86,7 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 | `douyin/hashtag` | **Hashtag videos**. Send hashtag IDs or links; get the videos posted under each hashtag with engagement counts, music and author data. | $0.00025 per record<br>$0.00025 per detail record | $0.0015 | yes |
 | `douyin/hashtagSearch` | **Search hashtags by keyword**. Send a keyword; get matching hashtags with their ID, participant count and view count. | $0.002 | $0.015 | yes |
 | `douyin/homeFeed` | **Home recommendation feed**. No input needed; get fresh videos from Douyin's home recommendation feed with engagement counts, hashtags, music and author data. | $0.0015 | $0.003 | yes |
-| `douyin/hot` | **Hot search board**. No input needed; get the live Douyin hot search board with rank, topic, heat value, view count and video count. | $0.00025 per list row | $0.0015 | yes |
+| `douyin/hot` | **Hot search board**. No input needed; get the live Douyin hot search board with rank, topic, heat value, view count and video count. | $0.0002 per list row | $0.0015 | yes |
 | `douyin/mix` | **Video collection (mix)**. Send collection links or IDs; get each collection's detail record and its videos, numbered by episode. | $0.0025 per detail record<br>$0.0025 per record | $0.0015 | yes |
 | `douyin/music` | **Videos using a sound**. Send sound links or IDs; get the videos that use each sound, with engagement counts, hashtags and author data. | $0.0004 per record<br>$0.0004 per detail record | $0.0025 | yes |
 | `douyin/musicSearch` | **Search sounds by keyword**. Send a keyword; get matching sounds with author, length and the number of videos made with them. | $0.003 | $0.015 | yes |
@@ -96,6 +96,31 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 | `douyin/series` | **Short-drama series**. Send short-drama series IDs; get each series' detail record and its numbered episodes. | $0.0025 per detail record<br>$0.0025 per record | $0.0015 | yes |
 | `douyin/users` | **Search creators by keyword**. Send a keyword; get matching creator accounts with nickname, followers, likes received, video count and category. | $0.00025 | $0.0015 | yes |
 | `douyin/video` | **Video details**. Send video links or IDs; get each video's caption, hashtags, engagement counts, duration, publish time, author, music, cover and video link. | $0.0025 per detail record | $0.0015 | no |
+
+## TikTok
+
+| Endpoint id | What you get | Price | Min / page | Cursor paging |
+|---|---|---|---|---|
+| `tiktok/aiArticle` | **AI article of a video**. Send video IDs or links; get the AI-written long text TikTok shows for each video: title, summary, article, keywords and Q&A texts. | $0.0025 per detail record | $0.0015 | no |
+| `tiktok/comments` | **Comments of a video**. Send video IDs or links; get each video's comments with text, likes and the commenter's public profile, optionally with replies. | $0.0003 per short record | $0.003 | yes |
+| `tiktok/explore` | **Explore videos by category**. Pick explore categories (food, tech, comedy, all ...); get videos from TikTok's explore feed with views, likes, comments, shares, caption, hashtags and author. | $0.0008 per short record | $0.004 | yes |
+| `tiktok/followers` | **Followers of a profile**. Send profiles; get each profile's followers with their public profile fields, or search a profile's followers by name. | $0.0001 per short record | $0.003 | yes |
+| `tiktok/following` | **Accounts a profile follows**. Send profiles; get the accounts each profile follows with their public profile fields (empty when the account hides the list). | $0.0001 per short record | $0.003 | yes |
+| `tiktok/hashtag` | **Videos of a hashtag**. Send hashtags; get the videos listed under each hashtag with views, likes, comments, shares, caption, hashtags and author. | $0.0003 | $0.003 | yes |
+| `tiktok/music` | **Videos using a sound**. Send sound IDs or music links; get the videos that use each sound with views, likes, comments, caption and author. | $0.00025 | $0.0015 | yes |
+| `tiktok/photoSearch` | **Search photo posts by keyword**. Send search keywords; get the photo posts (slideshows) TikTok finds, as video records with image links, counts and author. | $0.00012 | $0.0015 | yes |
+| `tiktok/placeSearch` | **Search places by keyword**. Send search keywords; get the places TikTok finds with name, address, country, coordinates and number of videos. | $0.00025 per short record | $0.0015 | no |
+| `tiktok/profile` | **Profile details**. Send profiles; get each profile's counts, bio, link in bio, and country and creation time when shown, plus optional milestones. | $0.0008 per detail record | $0.0005 | no |
+| `tiktok/similarUsers` | **Profiles similar to a profile**. Send profiles; get the profiles TikTok recommends as similar to each one, with their public profile fields. | $0.0003 per short record | $0.003 | yes |
+| `tiktok/soundSearch` | **Search sounds by keyword**. Send search keywords; get the sounds TikTok finds with ID, title, artist, length, videos made with it and original flag. | $0.00025 per short record<br>$0.00025 per detail record | $0.0015 | yes |
+| `tiktok/transcript` | **Video transcript**. Send video links or IDs; get one record per video with everything said as text, timed sentences, language and the other caption languages it has. | $0.0025 | $0.0015 | no |
+| `tiktok/userPlaylists` | **Videos in a profile's playlists**. Send profiles; get the videos in each profile's public playlists, playlist after playlist, with playlistId and playlistTitle. | $0.0006 per short record | $0.004 | yes |
+| `tiktok/userPosts` | **Videos of a profile**. Send profiles; get each profile's latest videos, pinned first, with views, likes, comments, shares, caption and hashtags. | $0.00025 | $0.0015 | yes |
+| `tiktok/userReposts` | **Videos a profile reposted**. Send profiles; get the videos each public profile reposted, with views, likes, comments, caption and the original author. | $0.0004 per short record | $0.003 | yes |
+| `tiktok/userSearch` | **Search profiles by keyword**. Send search keywords; get matching profiles with handle, name, ID, follower, following, video and like counts, and verified flag. | $0.00025 per detail record | $0.0015 | yes |
+| `tiktok/userSounds` | **Sounds of a profile**. Send profiles; get the sounds each profile has made or published with ID, title, artist, length and videos made with it. | $0.0008 per short record | $0.003 | yes |
+| `tiktok/videoAnalytics` | **Video analytics**. Send video IDs or links; get views, likes, comments and saves for the last 14 days with totals and frequent comment phrases. | $0.015 per detail record<br>$0.03 per fake-view check | $0.008 | no |
+| `tiktok/videoDetail` | **Video details**. Send video IDs or links; get one record per video with views, likes, comments, shares, caption, author, isAiGenerated and repostCount. | $0.0025 per detail record | $0.0015 | no |
 
 ## WeChat
 
@@ -121,30 +146,6 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 | `wechat/stats` | **Article read and like counts**. Send article links; get each article's read, like, looking, share, save and comment counts. | $0.015 per stats record | $0.008 | no |
 | `wechat/videoSearch` | **Search Channels videos by keyword**. Send a keyword; get matching Channels videos with title, author, duration, favorites, publish time, cover and export ID. | $0.0025 | $0.015 | yes |
 | `wechat/viralArticles` | **Viral articles from small accounts (daily ranking)**. Pick a 3, 7 or 30-day window; get the daily ranking of breakout articles from small Official Accounts, with reads, likes, shares, comments and how far each beat its account's usual reads. | $0.0015 | $0.04 | yes |
-
-## TikTok
-
-| Endpoint id | What you get | Price | Min / page | Cursor paging |
-|---|---|---|---|---|
-| `tiktok/aiArticle` | **AI article of a video**. Send video IDs or links; get the AI-written long text TikTok shows for each video: title, summary, article, keywords and Q&A texts. | $0.0025 per detail record | $0.0015 | no |
-| `tiktok/comments` | **Comments of a video**. Send video IDs or links; get each video's comments with text, likes and the commenter's public profile, optionally with replies. | $0.0003 per short record | $0.003 | yes |
-| `tiktok/explore` | **Explore videos by category**. Pick explore categories (food, tech, comedy, all ...); get videos from TikTok's explore feed with views, likes, comments, shares, caption, hashtags and author. | $0.0008 per short record | $0.004 | yes |
-| `tiktok/followers` | **Followers of a profile**. Send profiles; get each profile's followers with their public profile fields, or search a profile's followers by name. | $0.0001 per short record | $0.003 | yes |
-| `tiktok/following` | **Accounts a profile follows**. Send profiles; get the accounts each profile follows with their public profile fields (empty when the account hides the list). | $0.0001 per short record | $0.003 | yes |
-| `tiktok/hashtag` | **Videos of a hashtag**. Send hashtags; get the videos listed under each hashtag with views, likes, comments, shares, caption, hashtags and author. | $0.0003 | $0.003 | yes |
-| `tiktok/music` | **Videos using a sound**. Send sound IDs or music links; get the videos that use each sound with views, likes, comments, caption and author. | $0.00025 | $0.0015 | yes |
-| `tiktok/photoSearch` | **Search photo posts by keyword**. Send search keywords; get the photo posts (slideshows) TikTok finds, as video records with image links, counts and author. | $0.00012 | $0.0015 | yes |
-| `tiktok/placeSearch` | **Search places by keyword**. Send search keywords; get the places TikTok finds with name, address, country, coordinates and number of videos. | $0.00025 per short record | $0.0015 | no |
-| `tiktok/profile` | **Profile details**. Send profiles; get each profile's counts, bio, link in bio, and country and creation time when shown, plus optional milestones. | $0.001 per detail record | $0.0006 | no |
-| `tiktok/similarUsers` | **Profiles similar to a profile**. Send profiles; get the profiles TikTok recommends as similar to each one, with their public profile fields. | $0.0003 per short record | $0.003 | yes |
-| `tiktok/soundSearch` | **Search sounds by keyword**. Send search keywords; get the sounds TikTok finds with ID, title, artist, length, videos made with it and original flag. | $0.00025 per short record<br>$0.00025 per detail record | $0.0015 | yes |
-| `tiktok/userPlaylists` | **Videos in a profile's playlists**. Send profiles; get the videos in each profile's public playlists, playlist after playlist, with playlistId and playlistTitle. | $0.0006 per short record | $0.004 | yes |
-| `tiktok/userPosts` | **Videos of a profile**. Send profiles; get each profile's latest videos, pinned first, with views, likes, comments, shares, caption and hashtags. | $0.00025 | $0.0015 | yes |
-| `tiktok/userReposts` | **Videos a profile reposted**. Send profiles; get the videos each public profile reposted, with views, likes, comments, caption and the original author. | $0.0004 per short record | $0.003 | yes |
-| `tiktok/userSearch` | **Search profiles by keyword**. Send search keywords; get matching profiles with handle, name, ID, follower, following, video and like counts, and verified flag. | $0.00025 per detail record | $0.0015 | yes |
-| `tiktok/userSounds` | **Sounds of a profile**. Send profiles; get the sounds each profile has made or published with ID, title, artist, length and videos made with it. | $0.0008 per short record | $0.003 | yes |
-| `tiktok/videoAnalytics` | **Video analytics**. Send video IDs or links; get views, likes, comments and saves for the last 14 days with totals and frequent comment phrases. | $0.015 per detail record<br>$0.03 per fake-view check | $0.008 | no |
-| `tiktok/videoDetail` | **Video details**. Send video IDs or links; get one record per video with views, likes, comments, shares, caption, author, isAiGenerated and repostCount. | $0.0025 per detail record | $0.0015 | no |
 
 ## Zhihu
 
@@ -235,7 +236,7 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 | `bilibili/popular` | **Popular videos feed (no input needed)**. No input needed; get the current popular videos feed with title, author, views, likes, danmaku count, duration and link. | $0.0006 | $0.0012 | yes |
 | `bilibili/replies` | **Replies under a comment (full thread)**. Send comment links; get every reply under each comment with text, likes, time and the replier's public profile. | $0.0004 | $0.0008 | yes |
 | `bilibili/search` | **Search videos by keyword**. Send a keyword; get matching videos with title, author, views, likes, favorites, comments, danmaku count, duration, category and tags. | $0.0003 | $0.004 | yes |
-| `bilibili/subtitles` | **Video subtitles (transcript, timed sentences)**. Send video links or BV IDs; get one record per video with the full transcript, timed sentences, language and whether it is machine-made. | $0.005 per subtitle record | $0.003 | no |
+| `bilibili/subtitles` | **Video subtitles (transcript, timed sentences)**. Send video links or BV IDs; get one record per video with the full transcript, timed sentences, language and whether it is machine-made. | $0.004 per subtitle record | $0.0025 | no |
 | `bilibili/video` | **Video details**. Send video links or BV IDs; get each video's title, author, views, likes, coins, favorites, shares, comments, danmaku count, tags and link. | $0.0025 | $0.0015 | no |
 
 ## Xiaohongshu (RedNote)
@@ -251,7 +252,7 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 | `xiaohongshu/productDetail` | **Product details**. Send product links or IDs; get one record per product with title, price, images, style count, rating and review count. | $0.02 per profile record | $0.012 | no |
 | `xiaohongshu/products` | **Search products by keyword**. Send a keyword; get shop products with title, price in yuan, original price, sales count, shop name and ID, image and link. | $0.0012 per item | $0.008 | yes |
 | `xiaohongshu/replies` | **Comments with all replies**. Send note links or IDs; get comments together with their replies, including the full thread for long ones, with author and likes. | $0.0015 per item | $0.008 | no |
-| `xiaohongshu/reviews` | **Product reviews**. Send product links or IDs; get buyer reviews with text, star ratings, likes, photos, bought option, date and the reviewer's profile. | $0.0012 per item<br>$0.0012 per profile record | $0.008 | yes |
+| `xiaohongshu/reviews` | **Product reviews**. Send product links or IDs; get buyer reviews with text, star ratings, likes, photos, bought option, date and the reviewer's profile. | $0.001 per item<br>$0.001 per profile record | $0.008 | yes |
 | `xiaohongshu/search` | **Search notes by keyword**. Send a keyword; get matching notes with title, description, author, likes, collects, comments, shares, cover and link. | $0.0008 | $0.01 | yes |
 | `xiaohongshu/similarProducts` | **Products recommended with a product**. Send product links or IDs; get the products Xiaohongshu recommends on that product's page (its "you may also like" list, often not the same kind of product) with title, price, sales text, shop ID, image and link. | $0.002 per item | $0.015 | yes |
 | `xiaohongshu/suggest` | **Search suggestions for a keyword**. Send a keyword; get the search suggestions the platform offers for it, each with its suggestion type. | $0.0025 per item | $0.015 | no |
@@ -273,7 +274,7 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 | `twitter/listMembers` | **Members of lists**. Send list links or IDs; get the accounts on each list, with name, bio, counts and verification. | $0.00012 | $0.0015 | yes |
 | `twitter/listTweets` | **Tweets of lists**. Send list links or IDs; get the tweets of the accounts on each list, newest first, with text, counters, time, media and author data. | $0.00012 | $0.0015 | yes |
 | `twitter/profiles` | **Profiles by handle or user ID**. Send handles or profile links; get one profile per account with bio, location, website, follower and tweet counts, verification, avatar and banner. | $0.0025 per profile record | $0.0015 | no |
-| `twitter/replies` | **Replies to tweets**. Send tweet links or IDs; get the replies to each tweet, newest first, with text, counters, time and the replier's profile. | $0.00012 | $0.0015 | yes |
+| `twitter/replies` | **Replies to tweets**. Send tweet links or IDs; get the replies to each tweet, newest first, with text, counters, time and the replier's profile. | $0.00006 | $0.0008 | yes |
 | `twitter/retweeters` | **Retweeters of tweets**. Send tweet links or IDs; get the accounts that retweeted each tweet, with name, bio and follower counts. | $0.00015 | $0.0015 | yes |
 | `twitter/trends` | **Trending topics by country**. Send a country; get its trending topics on X, ranked, with X's label for each. | $0.00002 | $0.0006 | no |
 | `twitter/tweets` | **Tweets by link or ID**. Send tweet links or IDs; get one record per tweet with text, counters, time, media and the author's public profile. | $0.0025 per detail record | $0.0015 | no |
@@ -308,7 +309,7 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 |---|---|---|---|---|
 | `youtube/channelInfo` | **Channel profile**. Send channel links, @handles or channel IDs; get each channel's name, handle, bio, subscribers, video count, total views, country and links. | $0.005 | $0.003 | no |
 | `youtube/channelSearch` | **Search channels by keyword**. Send a keyword; get the channel that best matches it with name, handle, link, avatar, bio and subscribers. | $0.0015 | $0.0008 | yes |
-| `youtube/channelShorts` | **Channel Shorts**. Send channel links, @handles or channel IDs; get each channel's Shorts with link, title, view count, thumbnail and channel ID. | $0.0003 | $0.003 | yes |
+| `youtube/channelShorts` | **Channel Shorts**. Send channel links, @handles or channel IDs; get each channel's Shorts with link, title, view count, thumbnail and channel ID. | $0.00025 | $0.0025 | yes |
 | `youtube/channelVideos` | **Channel videos**. Send channel links, @handles or channel IDs; get each channel's latest videos with title, views, length and upload time. | $0.0002 | $0.0015 | yes |
 | `youtube/comments` | **Video comments**. Send video links or IDs; get each video's comments, top first: text, likes, reply count, age and the commenter's channel. | $0.00012 per comment record | $0.0015 | yes |
 | `youtube/communityPosts` | **Channel community posts**. Send community post links or IDs; get each post's text, age, likes, comment count, images or poll options. | $0.0025 | $0.0015 | yes |
@@ -318,6 +319,7 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 | `youtube/search` | **Search videos by keyword**. Send a keyword; get matching videos with title, channel, views, length, upload time and snippet. | $0.0004 | $0.0025 | yes |
 | `youtube/searchInChannel` | **Search inside channels**. Send channel links or handles and a keyword; get each channel's matching videos with title, views, length, upload time and snippet. | $0.0008 | $0.0015 | yes |
 | `youtube/shorts` | **Search Shorts by keyword**. Send a keyword; get matching Shorts with link, title, view count and thumbnail. | $0.0002 | $0.0012 | yes |
+| `youtube/transcript` | **Video transcript**. Send video links or IDs; get one record per video with the full transcript, timed sentences, language and the other caption languages it has. | $0.0012 | $0.0008 | no |
 | `youtube/videoDetail` | **Video details**. Send video links or IDs; get one record per video with title, description, views, likes, comment count, exact upload time, length, category and tags. | $0.0025 | $0.0015 | no |
 
 ## Pugongying (Xiaohongshu)
@@ -431,7 +433,7 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 | `taobao/reviews` | **Buyer reviews of items**. Send item IDs or links; get buyer reviews of each item with text, rating, time and the buyer's public fields. | $0.006 per review record | $0.04 | yes |
 | `taobao/search` | **Search products by keyword**. Send keywords; get matching products with title, price, discount price, sales text, shop name and ratings, item location and image. | $0.006 | $0.04 | yes |
 | `taobao/shop` | **Products of shops**. Send seller IDs or shop links; get each shop's products, newest first, with item ID, title, price, sales text and image. | $0.012 | $0.08 | yes |
-| `taobao/shopProducts` | **Products of shops by seller ID and shop ID (60 per request)**. Send seller ID and shop ID pairs; get each shop's best-selling products, 60 per request, with price, sales text and image. | $0.006 | $0.04 | yes |
+| `taobao/shopProducts` | **Products of shops by seller ID and shop ID (60 per request; 20 with exact sales and no price when the main listing is down)**. Send seller ID and shop ID pairs; get each shop's best-selling products, 60 per request, with price, sales text and image. | $0.006 | $0.04 | yes |
 
 ## 1688
 
@@ -450,7 +452,7 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 | `douban/comments/jobs` | **Short comments of subjects**. Send film or series links or IDs; get short comments with text, rating, likes, commenter name and location. Runs as a job only (POST /v1/{tool}/{mode} answers 409 use_jobs). | $0.003 | $0.02 | no |
 | `douban/hot` | **Recent hot movies or TV**. Pick movies or TV series; get Douban's recent hot list with rank, title, score, rating count and summary. | $0.003 | $0.02 | yes |
 | `douban/review` | **Review full text**. Send review links or IDs; get each review's full text with title, rating, reviewer, time, forwards and saves. | $0.03 per detail record | $0.02 | no |
-| `douban/reviews` | **Review list of subjects**. Send film or series links or IDs; get the review list, newest first, with title, rating, excerpt, upvotes and reply count. | $0.003 | $0.02 | yes |
+| `douban/reviews` | **Review list of subjects**. Send film or series links or IDs; get their most popular reviews, up to about 40 per title, with title, rating, excerpt, upvotes and reply count. | $0.003 | $0.02 | yes |
 | `douban/subject` | **Subject details**. Send film or series links or IDs; get title, year, score, genres, directors, cast, regions, languages, release dates and IMDb ID. | $0.03 per subject record | $0.02 | no |
 
 ## JD.com
