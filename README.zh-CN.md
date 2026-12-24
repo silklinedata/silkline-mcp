@@ -158,6 +158,38 @@ Cursor 的按钮从环境变量 `SILKLINE_API_KEY` 读 key。VS Code 的按钮�
 
 还没有 key 也能先跑一条：`curl https://api.silklinedata.com/v1/demo/weibo/hot`，回微博热搜缓存的 5 条，不收钱。[`examples/`](examples/) 里两个只用 Python 标准库的脚本：`export_csv.py` 把一个接口翻页导成 CSV，到条数或花费上限就停；`compare_platforms.py` 同一个关键词在小红书、抖音、微博各搜一次，出一张表和一个 CSV。两个都在 2026-12-07 用真实数据跑过，结果写在 [examples/README.md](examples/README.md)。
 
+## 有没有能查小红书、抖音的 MCP 服务？
+
+有，这个就是：一个托管好的地址同时管小红书和抖音，Claude、Cursor、Codex 这类 AI 助手接上以后，聊天时就能实时搜小红书笔记和抖音视频。只要一个 Silkline 的 key，不用小红书或抖音账号，不用扫码，也不用装东西。它只读公开数据，不发帖、不点赞、不评论；要往自己账号上发内容，请用专门做发布的工具。
+
+地址后面加 `platforms`，除了七个通用工具，这两个平台的每个接口也各成一个工具：
+
+```bash
+claude mcp add --transport http silkline \
+  "https://api.silklinedata.com/mcp?platforms=xiaohongshu,douyin" \
+  --header "Authorization: Bearer $SILKLINE_API_KEY"
+```
+
+| 对 AI 说 | 用到的接口 | 花多少 |
+|---|---|---|
+| 「搜 20 篇讲露营的小红书笔记」 | `xiaohongshu/search`，1 页 20 条 | 0.016 美元 |
+| 「挑最好的 5 篇读全文」 | `xiaohongshu/note`，5 篇 | 0.075 美元 |
+| 「评论里大家在抱怨什么」（100 条评论） | `xiaohongshu/comments`，10 页，每页 10 条 | 0.10 美元 |
+| 「同一个话题再找 10 条抖音视频」 | `douyin/search`，1 页 10 条 | 0.05 美元 |
+| 「看最火那条的 100 条评论」 | `douyin/comments`，10 页，每页 10 条 | 0.015 美元 |
+
+整段对话一共 0.256 美元。按 2026-12-24 站上的价、每页都取满算的；一页没取满，按每页最低收。实时价在 [pricing.json](https://silklinedata.com/pricing.json)。
+
+还没有 key 也能先看有哪些接口，`search_endpoints` 免费，不用 key：
+
+```bash
+curl -X POST https://api.silklinedata.com/mcp \
+  -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_endpoints","arguments":{"query":"小红书 搜索笔记","limit":3}}}'
+```
+
+各个客户端怎么接，见[小红书 MCP 页](https://silklinedata.com/zh/xiaohongshu-mcp)。
+
 ## 小红书笔记和评论
 
 小红书的官方 API 给商家用（店铺的商品、库存、订单、售后），不给笔记和评论。从搜笔记到整串评论，下面四个接口都能取，走 REST 或上面的 MCP 工具都行：

@@ -192,6 +192,38 @@ If you use one or two platforms and want each of their endpoints as its own tool
 
 Posts, videos, comments, products, reviews, rankings and creator data. The full list with prices is in [ENDPOINTS.md](ENDPOINTS.md); the live list is whatever `search_endpoints` returns.
 
+## An MCP server for Xiaohongshu and Douyin
+
+One hosted server covers both, so an assistant such as Claude, Cursor or Codex can search live Xiaohongshu notes and Douyin videos while you talk to it. You need a Silkline API key; you do not need a Xiaohongshu or Douyin account, a QR scan or anything installed. It reads public data only: it does not post, like or comment. To publish to your own account, use a tool made for that.
+
+Add `platforms` to the address and, besides the seven general tools, the agent gets one tool per endpoint for these two:
+
+```bash
+claude mcp add --transport http silkline \
+  "https://api.silklinedata.com/mcp?platforms=xiaohongshu,douyin" \
+  --header "Authorization: Bearer $SILKLINE_API_KEY"
+```
+
+| Ask | Endpoints used | Cost |
+|---|---|---|
+| "Find 20 Xiaohongshu notes about camping" | `xiaohongshu/search`, 1 page of 20 | $0.016 |
+| "Read the 5 best in full" | `xiaohongshu/note`, 5 notes | $0.075 |
+| "What do people complain about in the comments?" (100 comments) | `xiaohongshu/comments`, 10 pages of 10 | $0.10 |
+| "Find 10 Douyin videos on the same topic" | `douyin/search`, 1 page of 10 | $0.05 |
+| "And 100 comments on the top one" | `douyin/comments`, 10 pages of 10 | $0.015 |
+
+The whole conversation comes to $0.256. Worked out from the prices listed on 2026-12-24 for full pages; a page that returns fewer records costs the per-page minimum. The live prices are in [pricing.json](https://silklinedata.com/pricing.json).
+
+You can check what is there before you have a key, because `search_endpoints` is free and open:
+
+```bash
+curl -X POST https://api.silklinedata.com/mcp \
+  -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_endpoints","arguments":{"query":"xiaohongshu search notes","limit":3}}}'
+```
+
+Setup for each client is on the [Xiaohongshu MCP page](https://silklinedata.com/xiaohongshu-mcp).
+
 ## Xiaohongshu notes and comments
 
 Xiaohongshu's official API is for merchants (a store's products, stock, orders and after-sales); it does not hand out notes or comments. Four endpoints cover that, from search to full comment threads, over REST or the MCP tools above:
