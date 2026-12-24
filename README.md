@@ -15,7 +15,9 @@ claude plugin marketplace add silklinedata/silkline-mcp
 claude plugin install silkline@silkline
 ```
 
-Claude Code asks for your API key once. That is the whole setup. [Get a key](https://silklinedata.com/keys) · [Every endpoint](ENDPOINTS.md) · [Other clients](#connect-in-a-minute) · [Pricing](https://silklinedata.com/pricing)
+Claude Code asks for your API key once. That is the whole setup. A new account gets $0.10 of trial balance for 30 days, no card needed (some connect a GitHub account first, or get it with the first top-up).
+
+[Get a key](https://silklinedata.com/keys) · [Every endpoint](ENDPOINTS.md) · [Other clients](#connect-in-a-minute) · [Pricing](https://silklinedata.com/pricing)
 
 ---
 
@@ -147,7 +149,7 @@ Then it calls the endpoint it picked, and the answer says what it cost:
 Some endpoints run as a background job, and so does anything over 100 records. The job's `limit` is its spending cap:
 
 ```jsonc
-// start_job { "endpoint": "jd-reviews/reviews", "params": { "items": ["100008348542"] }, "limit": 10 }
+// start_job { "endpoint": "jd/reviews", "params": { "items": ["100008348542"] }, "limit": 10 }
 { "id": "job_01M9CVK3FTZ1X537MZRFF14JGD", "status": "queued", "limit": 10, "reserved_usd": "0.140000" }
 
 // get_job { "job_id": "job_01M9CVK3FTZ1X537MZRFF14JGD" }, ten seconds later
@@ -232,10 +234,10 @@ Xiaohongshu's official API is for merchants (a store's products, stock, orders a
 |---|---|---|---|---|---|
 | Find notes | `/v1/xiaohongshu/search` | `keyword` | $0.80 | $0.010 | 20 |
 | Read a note in full | `/v1/xiaohongshu/note` | `notes` (links or IDs) | $0.015 per note | $0.010 | 1 |
-| Comments | `/v1/xiaohongshu/comments` | `notes`, optional `includeReplies` | $1.00 | $0.006 | 10 |
+| Comments | `/v1/xiaohongshu/comments` | `notes`, optional `includeReplies` | $1.00 | $0.008 | 10 |
 | Comments with every reply | `/v1/xiaohongshu/replies` | `notes` | $1.50 | $0.008 | 9 (one page) |
 
-Prices as listed on 2026-12-20; the live ones are in [pricing.json](https://silklinedata.com/pricing.json). A note link works as well as its 24-character ID, and so does an `xhslink.com` share link.
+Prices as listed on 2026-12-24; the live ones are in [pricing.json](https://silklinedata.com/pricing.json). A note link works as well as its 24-character ID, and so does an `xhslink.com` share link.
 
 ```bash
 curl https://api.silklinedata.com/v1/xiaohongshu/comments \
@@ -257,7 +259,7 @@ Douyin's official API reads data only for users who log in to your app and autho
 | Comments | `/v1/douyin/comments` | `videos`, optional `includeReplies` | $0.15 per 1,000 | $0.0008 | 10 |
 | A creator's videos | `/v1/douyin/creator` | `creators` (profile links or `sec_uid`) | $0.25 per 1,000 | $0.0015 | 10 |
 
-Prices as listed on 2026-12-19; the live ones are in [pricing.json](https://silklinedata.com/pricing.json).
+Prices as listed on 2026-12-24; the live ones are in [pricing.json](https://silklinedata.com/pricing.json).
 
 Because you pay per record and not per call, the page size does not change the bill: 1,000 comments on one video are 100 pages of 10, and each page costs 10 × $0.00015 = $0.0015, above the $0.0008 minimum, so the 1,000 cost $0.15. A video with only 3 comments costs the minimum, $0.0008.
 
@@ -280,7 +282,7 @@ Weibo's official API works through users who authorise your app: their timeline,
 | Search posts by keyword | `/v1/weibo/search` | `keyword` | $0.25 per 1,000 | $0.0015 | 10 |
 | Comments | `/v1/weibo/comments` | `posts` (links or IDs), optional `includeReplies` | $0.40 per 1,000 | $0.0025 | 10 |
 
-Prices as listed on 2026-12-20; the live ones are in [pricing.json](https://silklinedata.com/pricing.json).
+Prices as listed on 2026-12-24; the live ones are in [pricing.json](https://silklinedata.com/pricing.json).
 
 You pay per record, not per call: one page of the hot search board is 50 rows, 50 × $0.00008 = $0.004, so taking it every hour for a day (24 calls) costs $0.096. 1,000 comments on one post are 100 pages of 10 at 10 × $0.0004 = $0.004 each, $0.40 in all; a post with only 3 comments costs the $0.0025 minimum.
 
@@ -330,7 +332,7 @@ Taobao's official product search is the affiliate one, for people promoting Taob
 | Search JD | `/v1/jd/search` | `keywords`, optional `sort`, `brand`, `minPrice`, `maxPrice` | $5 per 1,000 | $0.03 | 10 |
 | JD buyer reviews | `/v1/jd/reviews/jobs` (job) | `items`, optional `maxResultsPerItem`, `sinceDate` | $10 per 1,000 | $0.04 | 7 |
 
-Prices as listed on 2026-12-21; the live ones are in [pricing.json](https://silklinedata.com/pricing.json). These five need a paid balance (top up from $10), except JD search, which the trial credit also covers.
+Prices as listed on 2026-12-24; the live ones are in [pricing.json](https://silklinedata.com/pricing.json). These five need a paid balance (top up from $10), except JD search, which the trial credit also covers.
 
 You pay per record, and each page of each item costs at least the minimum: 100 Taobao results for one keyword are 10 pages of 10 × $0.006 = $0.06, $0.60 in all; 100 reviews of one Taobao item are also $0.60, while an item with 3 reviews costs the $0.04 minimum. 70 JD reviews are 10 pages of 7 × $0.01 = $0.07, $0.70 in all.
 
@@ -347,7 +349,7 @@ Each review comes back as one record (`reviewId`, `productId`, `text`, `rating`,
 
 You pay for the records delivered or the endpoint minimum for each page, whichever is more; an item that is looked up and has nothing there pays the endpoint's nothing-found price, and timeouts and errors, on our side or the platform's, are not charged.
 
-Some of the prices, as listed on 2026-12-20 (the live numbers for every endpoint are in [pricing.json](https://silklinedata.com/pricing.json)):
+Some of the prices, as listed on 2026-12-24 (the live numbers for every endpoint are in [pricing.json](https://silklinedata.com/pricing.json)):
 
 | Endpoint | Per 1,000 records | Minimum per page | Records per page |
 |---|---|---|---|
@@ -355,14 +357,14 @@ Some of the prices, as listed on 2026-12-20 (the live numbers for every endpoint
 | Weibo post comments (`/v1/weibo/comments`) | $0.40 | $0.0025 | 10 |
 | Douyin video comments (`/v1/douyin/comments`) | $0.15 | $0.0008 | 10 |
 | Bilibili video comments (`/v1/bilibili/comments`) | $0.50 | $0.003 | 10 |
-| Xiaohongshu note comments (`/v1/xiaohongshu/comments`) | $1.00 | $0.006 | 10 |
+| Xiaohongshu note comments (`/v1/xiaohongshu/comments`) | $1.00 | $0.008 | 10 |
 | Xiaohongshu note search (`/v1/xiaohongshu/search`) | $0.80 | $0.010 | 20 |
 | Douyin video search (`/v1/douyin/search`) | $5.00 | $0.03 | 10 |
 | Taobao product search (`/v1/taobao/search`) | $6.00 | $0.04 | 10 |
 
 Each endpoint's price per record and minimum per page are in [ENDPOINTS.md](ENDPOINTS.md) and on the [pricing page](https://silklinedata.com/pricing). Asking for more records than you need costs more, so set `limit` to what you need. Sending the same call again is charged again: if a call timed out, check `list_requests` or the [Requests page](https://silklinedata.com/requests) first.
 
-Add funds on the [billing page](https://silklinedata.com/billing) by card, Apple Pay, Google Pay, WeChat Pay, Alipay or USDT. Each top-up adds a payment fee of 5% plus $0.50, the same whichever way you pay, shown before you pay.
+Add funds on the [billing page](https://silklinedata.com/billing) by card, Link, Apple Pay, Google Pay, WeChat Pay, Alipay or USDT. Each top-up adds a payment fee of 5% plus $0.50, the same whichever way you pay, shown before you pay.
 
 ## Errors
 
