@@ -1,6 +1,6 @@
 # Endpoints
 
-332 endpoints on 35 platforms, as listed on 2026-12-24. The live list, with every parameter, is what the `search_endpoints` tool returns and what [silklinedata.com/pricing](https://silklinedata.com/pricing) shows; when this file and the live list differ, the live list is right.
+332 endpoints on 35 platforms, as listed on 2026-12-25. The live list, with every parameter, is what the `search_endpoints` tool returns and what [silklinedata.com/pricing](https://silklinedata.com/pricing) shows; when this file and the live list differ, the live list is right.
 
 Call any of them through the MCP server with `call_endpoint` and the endpoint id, for example `{"endpoint": "xiaohongshu/search", "params": {"keyword": "coffee"}}`.
 
@@ -48,7 +48,7 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 
 | Endpoint id | What you get | Price | Min / page | Cursor paging |
 |---|---|---|---|---|
-| `weibo/advancedSearch` | **Advanced post search (date range)**. Send a keyword and an optional date range; get matching Weibo posts with text, author, source, counts, image and video flags and link. | $0.0005 | $0.003 | yes |
+| `weibo/advancedSearch` | **Advanced post search (date range)**. Send a keyword and an optional date range; get matching Weibo posts with text, author, source, counts, image and video flags and link. | $0.0006 | $0.004 | yes |
 | `weibo/comments` | **Post comments**. Send post links or IDs; get each post's comments with text, likes, reply count, time and the commenter's public profile. | $0.0004 | $0.0025 | yes |
 | `weibo/following` | **User following (public list)**. Send user IDs or profile links; get the accounts each user follows, newest first, with public profile fields such as followers and verification. | $0.00025 | $0.0015 | yes |
 | `weibo/homeFeed` | **Home recommendation feed (app)**. No input needed; get posts from Weibo's app home recommendation feed with text, author, counts and publish time, promoted posts left out. | $0.0005 | $0.0015 | yes |
@@ -267,12 +267,12 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 
 | Endpoint id | What you get | Price | Min / page | Cursor paging |
 |---|---|---|---|---|
-| `xiaohongshu/comments` | **Note comments**. Send note links or IDs; get each note's comments with text, likes, reply count, time and the commenter's public profile. | $0.001 per item | $0.008 | yes |
+| `xiaohongshu/comments` | **Note comments**. Send note links or IDs; get each note's comments with text, likes, reply count, time and the commenter's public profile. | $0.0012 per item | $0.008 | yes |
 | `xiaohongshu/explore` | **Discover page by channel**. Pick a discover-page channel; get the notes shown there with title, text, author, engagement counts and cover. | $0.0012 per item | $0.015 | yes |
 | `xiaohongshu/groupSearch` | **Search group chats by keyword**. Send a keyword; get matching group chats with name, description, member count, member limit and last activity time. | $0.0012 per item | $0.015 | yes |
 | `xiaohongshu/hotNotes` | **Hot notes board for a keyword**. Send a keyword and optional time window; get the creator platform's hot notes board with view counts and the author's followers. | $0.005 per item | $0.03 | yes |
 | `xiaohongshu/imageSearch` | **Search images by keyword**. Send a keyword; get notes found by image search with cover image, text, author and engagement counts. | $0.002 per item | $0.015 | yes |
-| `xiaohongshu/note` | **Note details**. Send note links or IDs; get each full note with text, images or video link, hashtags, author, engagement counts and IP location. | $0.015 per detail record | $0.01 | no |
+| `xiaohongshu/note` | **Note details**. Send note links or IDs; get each full note with text, images or video link, hashtags, author, engagement counts and IP location. | $0.012 per detail record | $0.008 | no |
 | `xiaohongshu/productDetail` | **Product details**. Send product links or IDs; get one record per product with title, price, images, style count, rating and review count. | $0.02 per profile record | $0.012 | no |
 | `xiaohongshu/products` | **Search products by keyword**. Send a keyword; get shop products with title, price in yuan, original price, sales count, shop name and ID, image and link. | $0.0008 per item | $0.005 | yes |
 | `xiaohongshu/replies` | **Comments with all replies**. Send note links or IDs; get comments together with their replies, including the full thread for long ones, with author and likes. | $0.0015 per item | $0.008 | no |

@@ -4,12 +4,16 @@ Claude Desktop and claude.ai on the web share one setting: remote servers are ad
 
 1. Open **Customize**, then **Connectors**.
 2. Click **+ Add**, then **Add custom connector**.
-3. Name: `Silkline`. URL: `https://api.silklinedata.com/mcp`. Click **Continue**.
-4. Authentication: **No sign in**.
-5. Request headers: add `Authorization` with the value `Bearer slk_YOUR_KEY`.
-6. Click **Add**.
+3. Name: `Silkline`. URL: `https://api.silklinedata.com/mcp/connect`. Continue and add it.
+4. Claude opens a Silkline page. Sign in, check that the page names `claude.ai`, and allow it.
 
-If you prefer not to use headers, enter the address with your key in it instead, and leave the headers empty:
+There is no key to copy: allowing it creates one API key for that connection. You can see it on the [API keys page](https://silklinedata.com/keys), and revoking it there cuts Claude off at the next call.
+
+## With a key you made yourself
+
+Use this when you want a key with its own daily spending cap. Same steps, with the URL `https://api.silklinedata.com/mcp`, authentication **No sign in**, and a request header `Authorization` with the value `Bearer slk_YOUR_KEY`.
+
+If your version has no field for headers, put the key in the address and leave the headers empty:
 
 ```
 https://api.silklinedata.com/mcp/slk_YOUR_KEY
