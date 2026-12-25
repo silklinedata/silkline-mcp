@@ -38,10 +38,9 @@ Otherwise add the MCP server:
 }
 ```
 
-Replace `${SILKLINE_API_KEY}` with the key if the client does not expand environment variables. A client that takes
-an address only can use `https://api.silklinedata.com/mcp/<key>` (that address is the key: keep it private). A
-client that signs in by itself (claude.ai connectors and the like) can use `https://api.silklinedata.com/mcp/connect`:
-it opens a sign-in page and makes the key on the user's approval.
+Replace `${SILKLINE_API_KEY}` with the key if the client does not expand environment variables. A client that
+takes an address only uses `https://api.silklinedata.com/mcp/connect`: it opens a sign-in page and makes the key on the
+user's approval. Never put the key in an address.
 
 ## 3. Check it
 

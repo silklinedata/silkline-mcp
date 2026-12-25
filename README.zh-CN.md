@@ -69,7 +69,7 @@ Cursor 的按钮从环境变量 `SILKLINE_API_KEY` 读 key。VS Code 的按钮�
 
 想让 AI 自己装：让它读 [llms-install.md](llms-install.md)。
 
-只能填地址、填不了请求头的客户端，用 `https://api.silklinedata.com/mcp/slk_YOUR_KEY`。这个地址就是你的 key：不要发给别人，不要截图。泄露了就到 API keys 页作废它，再建一个。
+只能填地址、填不了请求头的客户端，用 `https://api.silklinedata.com/mcp/connect`，它让你登录。不要把 key 写进地址：地址会留在历史记录、日志和截图里。key 泄露了就到 API keys 页作废它，再建一个。
 
 ## 工具
 

@@ -70,7 +70,7 @@ The Cursor button reads your key from the environment variable `SILKLINE_API_KEY
 
 Want your agent to set it up? Point it at [llms-install.md](llms-install.md).
 
-A client that takes only an address and no headers can use `https://api.silklinedata.com/mcp/slk_YOUR_KEY`. That address *is* your key: do not share it or post a screenshot of it. If it leaks, revoke the key on the API keys page and create another.
+A client that takes only an address and no headers uses `https://api.silklinedata.com/mcp/connect`, which signs you in. Keep the key itself out of any address: addresses end up in histories, logs and screenshots. If a key leaks, revoke it on the API keys page and create another.
 
 ## The tools
 
