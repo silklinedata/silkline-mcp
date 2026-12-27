@@ -1,6 +1,6 @@
 ---
 name: silkline-cross-platform
-description: "Compare one keyword, brand or product across Xiaohongshu, Douyin and Weibo (and optionally Bilibili or Zhihu) with Silkline: what each platform says, how much engagement it gets, and where the conversation is. Use for brand monitoring, competitor checks, \"what do Chinese users think of X\", or choosing which platform to market on."
+description: "Compare one keyword, brand or product across Xiaohongshu, Douyin and Weibo (and optionally Bilibili or Zhihu) with Silkline Data: what each platform says, how much engagement it gets, and where the conversation is. Use for brand monitoring, competitor checks, \"what do Chinese users think of X\", or choosing which platform to market on."
 ---
 
 # Same keyword across platforms

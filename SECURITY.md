@@ -1,6 +1,6 @@
 # Security policy
 
-This covers the Silkline MCP server and its client setup files and the API behind it at silklinedata.com.
+This covers the Silkline Data MCP server and its client setup files and the API behind it at silklinedata.com.
 
 ## Report a vulnerability
 

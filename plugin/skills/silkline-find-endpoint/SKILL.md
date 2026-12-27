@@ -1,9 +1,9 @@
 ---
 name: silkline-find-endpoint
-description: "Pick the Silkline endpoint that answers a data question (Xiaohongshu, Douyin, Weibo, Taobao, JD, Bilibili, Zhihu, TikTok, X and 25 more platforms), say what it costs, and run it once small before fetching more. Use when the user asks for posts, comments, profiles, products, prices, hot lists or trends from a platform, or asks which Silkline endpoint to use."
+description: "Pick the Silkline Data endpoint that answers a data question (Xiaohongshu, Douyin, Weibo, Taobao, JD, Bilibili, Zhihu, TikTok, X and 25 more platforms), say what it costs, and run it once small before fetching more. Use when the user asks for posts, comments, profiles, products, prices, hot lists or trends from a platform, or asks which Silkline Data endpoint to use."
 ---
 
-# Pick the right Silkline endpoint
+# Pick the right Silkline Data endpoint
 
 Tools: `search_endpoints` (free, no key), `call_endpoint`.
 

@@ -5,7 +5,7 @@ Claude Desktop and claude.ai on the web share one setting: remote servers are ad
 1. Open **Plugins** in the sidebar.
 2. Click **Add**, then **Add custom connector**.
 3. Server URL: `https://api.silklinedata.com/mcp/connect`. Click **Continue**: Claude fills in the name and finds **OAuth** itself. Click **Add**.
-4. Claude opens a Silkline page. Sign in, check that the page names `claude.ai`, and allow it.
+4. Claude opens a Silkline Data page. Sign in, check that the page names `claude.ai`, and allow it.
 
 There is no key to copy: allowing it creates one API key for that connection. You can see it on the [API keys page](https://silklinedata.com/keys), and revoking it there cuts Claude off at the next call.
 

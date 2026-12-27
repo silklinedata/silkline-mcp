@@ -7,9 +7,9 @@ https://api.silklinedata.com/mcp/connect
 ```
 
 1. Open **Plugins**, click **Add**, then **Add custom MCP server**.
-2. Name: `Silkline`. Server URL: the address above.
+2. Name: `Silkline Data`. Server URL: the address above.
 3. Authentication: **OAuth**. Accept the warning and create it.
-4. ChatGPT opens a Silkline page. Sign in, check that the page names `chatgpt.com`, and allow it.
+4. ChatGPT opens a Silkline Data page. Sign in, check that the page names `chatgpt.com`, and allow it.
 
 Allowing it creates one API key for that connection. You can see it on the [API keys page](https://silklinedata.com/keys), and revoking it there cuts ChatGPT off at the next call. Calls are paid from your balance, per record.
 

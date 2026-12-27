@@ -1,6 +1,6 @@
 ---
 name: silkline-spend
-description: "Answer questions about Silkline spending and calls with the free account tools: what a call cost, why it came back empty, what was spent today or this month, the balance and where to add funds. Use when the user asks about cost, balance, credit, a request id, or a call that failed or seemed to be charged twice."
+description: "Answer questions about Silkline Data spending and calls with the free account tools: what a call cost, why it came back empty, what was spent today or this month, the balance and where to add funds. Use when the user asks about cost, balance, credit, a request id, or a call that failed or seemed to be charged twice."
 ---
 
 # Spending, calls and balance

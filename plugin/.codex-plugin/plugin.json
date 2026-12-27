@@ -1,8 +1,8 @@
 {
   "name": "silkline",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Live public data from Xiaohongshu, Douyin, Weibo, Taobao and 30 more platforms in Codex: find the right endpoint, fetch the records, export a table with a spending cap.",
-  "author": { "name": "Silkline", "url": "https://silklinedata.com" },
+  "author": { "name": "Silkline Data", "url": "https://silklinedata.com" },
   "homepage": "https://silklinedata.com/docs/mcp",
   "repository": "https://github.com/silklinedata/silkline-mcp",
   "license": "MIT",
@@ -10,10 +10,10 @@
   "skills": "./skills/",
   "mcpServers": "./mcp.codex.json",
   "interface": {
-    "displayName": "Silkline",
+    "displayName": "Silkline Data",
     "shortDescription": "Live data from Chinese and global platforms",
     "longDescription": "Xiaohongshu notes, Douyin videos and comments, Weibo hot searches, Taobao and JD products and 300+ more endpoints over one remote MCP server, paid per record. Skills for picking the endpoint, exporting a capped table and comparing one keyword across platforms.",
-    "developerName": "Silkline",
+    "developerName": "Silkline Data",
     "category": "Data",
     "capabilities": ["Interactive", "Read", "Write"],
     "websiteURL": "https://silklinedata.com",
@@ -23,7 +23,7 @@
     "defaultPrompt": [
       "Find the 20 most-liked Xiaohongshu notes about sunscreen and save them as a CSV.",
       "Compare what Weibo, Douyin and Xiaohongshu say about Luckin Coffee this week.",
-      "How much did I spend on Silkline today?"
+      "How much did I spend on Silkline Data today?"
     ]
   }
 }

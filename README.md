@@ -1,4 +1,4 @@
-# Silkline MCP
+# Silkline Data MCP
 
 [![mcptry](https://mcptry.com/badge/com.silklinedata/silkline)](https://mcptry.com/servers/com.silklinedata/silkline)
 
@@ -197,7 +197,7 @@ Posts, videos, comments, products, reviews, rankings and creator data. The full 
 
 ## An MCP server for Xiaohongshu and Douyin
 
-One hosted server covers both, so an assistant such as Claude, Cursor or Codex can search live Xiaohongshu notes and Douyin videos while you talk to it. You need a Silkline API key; you do not need a Xiaohongshu or Douyin account, a QR scan or anything installed. It reads public data only: it does not post, like or comment. To publish to your own account, use a tool made for that.
+One hosted server covers both, so an assistant such as Claude, Cursor or Codex can search live Xiaohongshu notes and Douyin videos while you talk to it. You need a Silkline Data API key; you do not need a Xiaohongshu or Douyin account, a QR scan or anything installed. It reads public data only: it does not post, like or comment. To publish to your own account, use a tool made for that.
 
 Add `platforms` to the address and, besides the seven general tools, the agent gets one tool per endpoint for these two:
 
@@ -281,7 +281,7 @@ You need no Douyin account and no key to copy. In claude.ai, Claude Desktop or C
 https://api.silklinedata.com/mcp/connect
 ```
 
-A Silkline page opens; sign in and allow the app. That creates one key for the connection, which you can revoke on the [API keys page](https://silklinedata.com/keys). Then ask in plain words, for example *"What are people complaining about under this Douyin video?"* with the link. The assistant calls `douyin/comments`: 100 comments cost $0.015 at the prices in the table above. Step by step: [Claude](clients/claude-desktop.md), [ChatGPT](clients/chatgpt.md).
+A Silkline Data page opens; sign in and allow the app. That creates one key for the connection, which you can revoke on the [API keys page](https://silklinedata.com/keys). Then ask in plain words, for example *"What are people complaining about under this Douyin video?"* with the link. The assistant calls `douyin/comments`: 100 comments cost $0.015 at the prices in the table above. Step by step: [Claude](clients/claude-desktop.md), [ChatGPT](clients/chatgpt.md).
 
 It reads public videos, comments and profiles. For the private figures of your own account, such as completion rate or audience, export them from Douyin's creator centre and give the file to the assistant.
 
@@ -398,7 +398,7 @@ One `curl` you can run before you have a key (Weibo hot search, five cached reco
 
 The plugin ([`plugin/`](plugin/): manifests for Claude Code, Codex and Cursor, the MCP connection, the skills), the marketplace files that point each client at it, connection settings for other clients, the examples, the list of endpoints, and the [`server.json`](server.json) this server is registered with in the official MCP Registry as `com.silklinedata/silkline`. The server itself is hosted at `https://api.silklinedata.com/mcp`; there is nothing to run locally.
 
-Silkline Data (silklinedata.com, Silkline Data LLC) has no connection to Silkline (silkline.ai), the procurement software company.
+Silkline Data (silklinedata.com, Silkline Data LLC) has no connection to Silkline Data (silkline.ai), the procurement software company.
 
 [中文说明](README.zh-CN.md)
 

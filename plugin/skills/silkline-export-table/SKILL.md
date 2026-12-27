@@ -1,6 +1,6 @@
 ---
 name: silkline-export-table
-description: "Export many Silkline records (hundreds to thousands of Xiaohongshu notes, Douyin videos or comments, products, followers) to a CSV or JSON file with a spending cap agreed first, paging or a background job, de-duplication and a final check. Use when the user wants a dataset, a spreadsheet, \"all\" results or more than about 50 records."
+description: "Export many Silkline Data records (hundreds to thousands of Xiaohongshu notes, Douyin videos or comments, products, followers) to a CSV or JSON file with a spending cap agreed first, paging or a background job, de-duplication and a final check. Use when the user wants a dataset, a spreadsheet, \"all\" results or more than about 50 records."
 ---
 
 # Export a table with a spending cap

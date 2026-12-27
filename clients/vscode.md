@@ -27,7 +27,7 @@ VS Code still reads this format for now, but marks it as deprecated (removal is 
 ```json
 {
   "inputs": [
-    { "type": "promptString", "id": "silkline-key", "description": "Silkline API key", "password": true }
+    { "type": "promptString", "id": "silkline-key", "description": "Silkline Data API key", "password": true }
   ],
   "servers": {
     "silkline": {

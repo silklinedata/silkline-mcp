@@ -1,11 +1,11 @@
-# Installing Silkline (for an AI agent)
+# Installing Silkline Data (for an AI agent)
 
-These steps are for an AI agent that sets up MCP servers or plugins for its user. Silkline is a remote MCP
+These steps are for an AI agent that sets up MCP servers or plugins for its user. Silkline Data is a remote MCP
 server: nothing is cloned, built or run locally.
 
 ## 1. The key
 
-Ask the user for a Silkline API key (it starts with `slk_`). Without one, send them to
+Ask the user for a Silkline Data API key (it starts with `slk_`). Without one, send them to
 https://silklinedata.com/keys: they sign in (new accounts get trial credit) and create a key. Listing the tools and
 `search_endpoints` work without a key; fetching data needs it.
 

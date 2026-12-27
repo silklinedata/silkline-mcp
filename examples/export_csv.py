@@ -1,4 +1,4 @@
-"""Export one Silkline endpoint to a CSV file, page by page, without passing a spending cap.
+"""Export one Silkline Data endpoint to a CSV file, page by page, without passing a spending cap.
 
     export SILKLINE_API_KEY=slk_...
     python3 examples/export_csv.py xiaohongshu/search '{"keyword": "防晒霜"}' --records 200 --max-usd 0.50 --out sunscreen.csv

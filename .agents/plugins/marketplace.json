@@ -1,6 +1,6 @@
 {
   "name": "silkline",
-  "interface": { "displayName": "Silkline" },
+  "interface": { "displayName": "Silkline Data" },
   "plugins": [
     {
       "name": "silkline",

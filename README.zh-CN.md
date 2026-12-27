@@ -1,4 +1,4 @@
-# Silkline MCP：小红书、抖音、微博、淘宝、京东的数据，让 AI 自己去取
+# Silkline Data MCP：小红书、抖音、微博、淘宝、京东的数据，让 AI 自己去取
 
 **数据不再是你的 AI 的上限。**
 
@@ -161,7 +161,7 @@ Cursor 的按钮从环境变量 `SILKLINE_API_KEY` 读 key。VS Code 的按钮�
 
 ## 有没有能查小红书、抖音的 MCP 服务？
 
-有，这个就是：一个托管好的地址同时管小红书和抖音，Claude、Cursor、Codex 这类 AI 助手接上以后，聊天时就能实时搜小红书笔记和抖音视频。只要一个 Silkline 的 key，不用小红书或抖音账号，不用扫码，也不用装东西。它只读公开数据，不发帖、不点赞、不评论；要往自己账号上发内容，请用专门做发布的工具。
+有，这个就是：一个托管好的地址同时管小红书和抖音，Claude、Cursor、Codex 这类 AI 助手接上以后，聊天时就能实时搜小红书笔记和抖音视频。只要一个 Silkline Data 的 key，不用小红书或抖音账号，不用扫码，也不用装东西。它只读公开数据，不发帖、不点赞、不评论；要往自己账号上发内容，请用专门做发布的工具。
 
 地址后面加 `platforms`，除了七个通用工具，这两个平台的每个接口也各成一个工具：
 
@@ -245,7 +245,7 @@ curl https://api.silklinedata.com/v1/douyin/comments \
 https://api.silklinedata.com/mcp/connect
 ```
 
-会打开 Silkline 的页面，登录、点允许就接上了。这一步会给这个连接单独建一把 key，在 [API keys 页](https://silklinedata.com/keys)看得到，随时能作废。之后直接问，比如贴一条抖音链接，说「这条视频下面大家在抱怨什么」。AI 会去调 `douyin/comments`，按上面表里的价，100 条评论 0.015 美元。分步说明：[Claude](clients/claude-desktop.md)、[ChatGPT](clients/chatgpt.md)（英文）。
+会打开 Silkline Data 的页面，登录、点允许就接上了。这一步会给这个连接单独建一把 key，在 [API keys 页](https://silklinedata.com/keys)看得到，随时能作废。之后直接问，比如贴一条抖音链接，说「这条视频下面大家在抱怨什么」。AI 会去调 `douyin/comments`，按上面表里的价，100 条评论 0.015 美元。分步说明：[Claude](clients/claude-desktop.md)、[ChatGPT](clients/chatgpt.md)（英文）。
 
 它读的是公开的视频、评论和主页。自己账号后台才有的数，比如完播率、粉丝画像，要从抖音创作者中心导出，再把文件交给 AI。
 

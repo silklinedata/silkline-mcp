@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.silklinedata/silkline",
-  "title": "Silkline",
+  "title": "Silkline Data",
   "description": "Data is no longer your AI's limit. 300+ live data sources, one API and one MCP, paid per record.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "websiteUrl": "https://silklinedata.com/",
   "repository": {
     "url": "https://github.com/silklinedata/silkline-mcp",
@@ -25,13 +25,13 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer followed by your Silkline API key (create one at https://silklinedata.com/keys).",
+          "description": "Bearer followed by your Silkline Data API key (create one at https://silklinedata.com/keys).",
           "isRequired": true,
           "isSecret": true,
           "value": "Bearer {api_key}",
           "variables": {
             "api_key": {
-              "description": "Your Silkline API key, starting with slk_.",
+              "description": "Your Silkline Data API key, starting with slk_.",
               "isRequired": true,
               "isSecret": true
             }
