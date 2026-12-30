@@ -39,7 +39,7 @@ def problems(prices: dict) -> list[str]:
 if __name__ == "__main__":
     request = urllib.request.Request("https://silklinedata.com/pricing.json", headers={"User-Agent": "silkline-mcp-docs-check"})
     with urllib.request.urlopen(request, timeout=30) as answer:
-        listed = {e["path"].removeprefix("/v1/"): e for e in json.load(answer)["endpoints"]}
+        listed = {e["path"].removeprefix("/v1/").removesuffix("/jobs"): e for e in json.load(answer)["endpoints"]}
     bad = problems(listed)
     print("\n".join(bad) or f"docs match the {len(listed)} live endpoints")
     sys.exit(bool(bad))
