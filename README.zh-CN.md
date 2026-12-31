@@ -177,9 +177,9 @@ claude mcp add --transport http silkline \
 | 「挑最好的 5 篇读全文」 | `xiaohongshu/note`，5 篇 | 0.06 美元 |
 | 「评论里大家在抱怨什么」（100 条评论） | `xiaohongshu/comments`，10 页，每页 10 条 | 0.12 美元 |
 | 「同一个话题再找 10 条抖音视频」 | `douyin/search`，1 页 10 条 | 0.05 美元 |
-| 「看最火那条的 100 条评论」 | `douyin/comments`，10 页，每页 10 条 | 0.015 美元 |
+| 「看最火那条的 100 条评论」 | `douyin/comments`，10 页，每页 10 条 | 0.012 美元 |
 
-整段对话一共 0.261 美元。按 2026-12-30 站上的价、每页都取满算的；一页没取满，按每页最低收。实时价在 [pricing.json](https://silklinedata.com/pricing.json)。
+整段对话一共 0.258 美元。按 2026-12-31 站上的价、每页都取满算的；一页没取满，按每页最低收。实时价在 [pricing.json](https://silklinedata.com/pricing.json)。
 
 还没有 key 也能先看有哪些接口，`search_endpoints` 免费，不用 key：
 
@@ -202,7 +202,7 @@ curl -X POST https://api.silklinedata.com/mcp \
 | 评论 | `/v1/xiaohongshu/comments` | `notes`，可选 `includeReplies` | 1.20 美元 | 0.008 美元 | 10 |
 | 评论连同全部回复 | `/v1/xiaohongshu/replies` | `notes` | 1.50 美元 | 0.008 美元 | 9（只一页） |
 
-价格是 2026-12-30 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。笔记链接、24 位笔记编号、`xhslink.com` 分享链接都能用。
+价格是 2026-12-31 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。笔记链接、24 位笔记编号、`xhslink.com` 分享链接都能用。
 
 ```bash
 curl https://api.silklinedata.com/v1/xiaohongshu/comments \
@@ -221,12 +221,12 @@ curl https://api.silklinedata.com/v1/xiaohongshu/comments \
 |---|---|---|---|---|---|
 | 找视频 | `/v1/douyin/search` | `keyword` | 每 1,000 条 5.00 美元 | 0.03 美元 | 10 |
 | 读一条视频的全部信息 | `/v1/douyin/video` | `videos`（链接或编号） | 每条 0.0025 美元 | 查不到收 0.0015 美元 | 1 |
-| 评论 | `/v1/douyin/comments` | `videos`，可选 `includeReplies` | 每 1,000 条 0.15 美元 | 0.0008 美元 | 10 |
+| 评论 | `/v1/douyin/comments` | `videos`，可选 `includeReplies` | 每 1,000 条 0.12 美元 | 0.0008 美元 | 10 |
 | 达人的视频 | `/v1/douyin/creator` | `creators`（主页链接或 `sec_uid`） | 每 1,000 条 0.25 美元 | 0.0015 美元 | 10 |
 
-价格是 2026-12-30 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。
+价格是 2026-12-31 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。
 
-按条收、不按调用次数收，所以每页几条不影响花多少：一条视频的 1,000 条评论是 100 页、每页 10 条，每页 10 × 0.00015 = 0.0015 美元，高于每页最低 0.0008 美元，1,000 条一共 0.15 美元；只有 3 条评论的视频收每页最低 0.0008 美元。
+按条收、不按调用次数收，所以每页几条不影响花多少：一条视频的 1,000 条评论是 100 页、每页 10 条，每页 10 × 0.00012 = 0.0012 美元，高于每页最低 0.0008 美元，1,000 条一共 0.12 美元；只有 3 条评论的视频收每页最低 0.0008 美元。
 
 ```bash
 curl https://api.silklinedata.com/v1/douyin/comments \
@@ -245,7 +245,7 @@ curl https://api.silklinedata.com/v1/douyin/comments \
 https://api.silklinedata.com/mcp/connect
 ```
 
-会打开 Silkline Data 的页面，登录、点允许就接上了。这一步会给这个连接单独建一把 key，在 [API keys 页](https://silklinedata.com/keys)看得到，随时能作废。之后直接问，比如贴一条抖音链接，说「这条视频下面大家在抱怨什么」。AI 会去调 `douyin/comments`，按上面表里的价，100 条评论 0.015 美元。分步说明：[Claude](clients/claude-desktop.md)、[ChatGPT](clients/chatgpt.md)（英文）。
+会打开 Silkline Data 的页面，登录、点允许就接上了。这一步会给这个连接单独建一把 key，在 [API keys 页](https://silklinedata.com/keys)看得到，随时能作废。之后直接问，比如贴一条抖音链接，说「这条视频下面大家在抱怨什么」。AI 会去调 `douyin/comments`，按上面表里的价，100 条评论 0.012 美元。分步说明：[Claude](clients/claude-desktop.md)、[ChatGPT](clients/chatgpt.md)（英文）。
 
 它读的是公开的视频、评论和主页。自己账号后台才有的数，比如完播率、粉丝画像，要从抖音创作者中心导出，再把文件交给 AI。
 
@@ -255,11 +255,11 @@ https://api.silklinedata.com/mcp/connect
 
 | 步骤 | 接口 | 传什么 | 价 | 每页最低 | 每页条数 |
 |---|---|---|---|---|---|
-| 看热搜榜 | `/v1/weibo/hot` | 不用传 | 每 1,000 条 0.05 美元 | 0.0015 美元 | 50 |
+| 看热搜榜 | `/v1/weibo/hot` | 不用传 | 每 1,000 条 0.05 美元 | 0.002 美元 | 50 |
 | 按关键词搜微博 | `/v1/weibo/search` | `keyword` | 每 1,000 条 0.25 美元 | 0.0015 美元 | 10 |
 | 评论 | `/v1/weibo/comments` | `posts`（链接或编号），可选 `includeReplies` | 每 1,000 条 0.40 美元 | 0.0025 美元 | 10 |
 
-价格是 2026-12-30 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。
+价格是 2026-12-31 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。
 
 按条收、不按调用次数收：热搜榜一页 50 条，50 × 0.00005 = 0.0025 美元，每小时取一次，一天 24 次是 0.06 美元；一条微博的 1,000 条评论是 100 页、每页 10 × 0.0004 = 0.004 美元，一共 0.40 美元；只有 3 条评论的微博收每页最低 0.0025 美元。
 
@@ -284,7 +284,7 @@ B 站的官方 API 替授权你应用的 UP 主办事：他的账号、他自己
 | 弹幕 | `/v1/bilibili/danmaku` | `videos` | 每 1,000 条 0.30 美元 | 0.003 美元 | 15 |
 | 带时间的字幕 | `/v1/bilibili/subtitles` | `videos`，可选 `subtitleLanguage` | 每条视频 0.004 美元 | 查不到收 0.0025 美元 | 1 |
 
-价格是 2026-12-30 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。
+价格是 2026-12-31 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。
 
 按条收、不按调用次数收：一条视频的 1,000 条评论是 100 页、每页 10 × 0.0005 = 0.005 美元，一共 0.50 美元；只有 3 条评论的视频收每页最低 0.003 美元。弹幕每条视频最多取 1,200 条，是 0.36 美元。
 
@@ -311,7 +311,7 @@ curl https://api.silklinedata.com/v1/bilibili/comments \
 | 文章全文 | `/v1/wechat/article` | `articles`（链接） | 每篇 0.015 美元 | 0.01 美元 | 1 |
 | 阅读、点赞、分享、收藏数 | `/v1/wechat/stats` | `articles`（链接） | 每篇 0.015 美元 | 0.008 美元 | 1 |
 
-价格是 2026-12-30 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。
+价格是 2026-12-31 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。
 
 按每页取满算两笔：一个知乎问题的 590 个回答是 10 页，每页 59 × 0.00004 = 0.00236 美元，一共 0.0236 美元；按关键词找 100 篇公众号文章是 5 页，每页 20 × 0.0012 = 0.024 美元，一共 0.12 美元，其中 20 篇读全文再加 0.30 美元，取阅读和点赞数再加 0.30 美元。
 
@@ -323,15 +323,15 @@ curl https://api.silklinedata.com/v1/bilibili/comments \
 
 | 步骤 | 接口 | 传什么 | 价 | 每页最低 | 每页条数 |
 |---|---|---|---|---|---|
-| 搜淘宝 | `/v1/taobao/search` | `keywords`，可选 `sort`、`tmallOnly`、`minPrice`、`maxPrice` | 每 1,000 条 6 美元 | 0.04 美元 | 10 |
+| 搜淘宝 | `/v1/taobao/search` | `keywords`，可选 `sort`、`tmallOnly`、`minPrice`、`maxPrice` | 每 1,000 条 5 美元 | 0.03 美元 | 10 |
 | 淘宝商品详情 | `/v1/taobao/product` | `items`（编号或链接） | 每个商品 0.05 美元 | 0.03 美元 | 1 |
 | 淘宝买家评价 | `/v1/taobao/reviews` | `items` | 每 1,000 条 6 美元 | 0.04 美元 | 10 |
 | 搜京东 | `/v1/jd/search` | `keywords`，可选 `sort`、`brand`、`minPrice`、`maxPrice` | 每 1,000 条 5 美元 | 0.03 美元 | 10 |
 | 京东买家评价 | `/v1/jd/reviews/jobs`（任务） | `items`，可选 `maxResultsPerItem`、`sinceDate` | 每 1,000 条 10 美元 | 0.04 美元 | 7 |
 
-价格是 2026-12-30 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。这五个都能用试用额度。
+价格是 2026-12-31 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。这五个都能用试用额度。
 
-按条收，每个商品的每一页至少收每页最低：一个关键词搜淘宝 100 条是 10 页、每页 10 × 0.006 = 0.06 美元，一共 0.60 美元；一个淘宝商品取 100 条评价也是 0.60 美元，只有 3 条评价的商品收每页最低 0.04 美元。京东评价 70 条是 10 页、每页 7 × 0.01 = 0.07 美元，一共 0.70 美元。
+按条收，每个商品的每一页至少收每页最低：一个关键词搜淘宝 100 条是 10 页、每页 10 × 0.005 = 0.05 美元，一共 0.50 美元；一个淘宝商品取 100 条评价是 10 页、每页 10 × 0.006 = 0.06 美元，一共 0.60 美元，只有 3 条评价的商品收每页最低 0.04 美元。京东评价 70 条是 10 页、每页 7 × 0.01 = 0.07 美元，一共 0.70 美元。
 
 ```bash
 curl https://api.silklinedata.com/v1/taobao/reviews \
@@ -342,22 +342,41 @@ curl https://api.silklinedata.com/v1/taobao/reviews \
 
 每条评价回一条记录（`reviewId`、`productId`、`text`、`rating`、`reviewedAt`、`sku`、`imageUrls`、`likeCount`、`followUpText`、`reviewerNickname` 等），用 `cursor` 取下一页。京东评价只能走任务：`POST /v1/jd/reviews/jobs`，传 `{"items": ["100008348542"], "limit": 7}`，跑完后读 `GET /v1/jobs/{id}/results`；每条带 `score`、`skuColor`、`skuSize`、`followUpText`、`shopReply` 和商品的 `goodRate`。
 
+## 有没有按量付费、社媒和电商都能取的国内数据接口？
+
+一个 key、一份预付余额，两边都能取：小红书、抖音、微博、B 站上大家说什么，淘宝、京东、1688、闲鱼上在卖什么。不用订阅，没有最低套餐，不用先找销售。按条付费，10 美元起充，充进去的余额在账号开着期间不过期。
+
+给一个牌子做一次摸底要花多少（按每页取满算）：
+
+| 要什么 | 接口 | 每 1,000 条 | 每页最低 | 取多少 | 花多少 |
+|---|---|---|---|---|---|
+| 提到这个牌子的小红书笔记 | `/v1/xiaohongshu/search` | 0.80 美元 | 0.010 美元 | 100 篇 | 0.08 美元 |
+| 一条抖音视频下的评论 | `/v1/douyin/comments` | 0.12 美元 | 0.0008 美元 | 1,000 条 | 0.12 美元 |
+| 淘宝上的在售商品 | `/v1/taobao/search` | 5 美元 | 0.03 美元 | 100 个 | 0.50 美元 |
+| 一个淘宝商品的买家评价 | `/v1/taobao/reviews` | 6 美元 | 0.04 美元 | 100 条 | 0.60 美元 |
+| 1688 上的工厂货源 | `/v1/1688/search` | 1 美元 | 0.020 美元 | 90 条 | 0.09 美元 |
+| 闲鱼上的二手 | `/v1/xianyu/search` | 10 美元 | 0.06 美元 | 20 条 | 0.20 美元 |
+
+一共 1,410 条，1.59 美元。价格是 2026-12-31 站上列的，实时的看 [pricing.json](https://silklinedata.com/pricing.json)。
+
+选哪家按量付费的都先比两样。一是按次还是按条：按次的单价看着低，要看一次回几条。二是查空了怎么收：这里查了没有的收这个接口的「查无结果」价，出错和超时不收。只要自己店的订单、自己账号的内容，先用平台的官方接口。
+
 ## 收费
 
 按返回的条数和每页最低价取高的收；查了没有的，收这个接口的「查无结果」价；超时和出错，不管是我们这边还是平台那边，都不收。每个接口的价在 [ENDPOINTS.md](ENDPOINTS.md) 和[价格页](https://silklinedata.com/zh/pricing)。同一个调用再发一次会再收一次：超时了先用 `list_requests` 或控制台的 [Requests](https://silklinedata.com/requests) 页看它跑没跑。
 
-部分接口的价（2026-12-30 站上所列；每个接口的实时价在 [pricing.json](https://silklinedata.com/pricing.json)）：
+部分接口的价（2026-12-31 站上所列；每个接口的实时价在 [pricing.json](https://silklinedata.com/pricing.json)）：
 
 | 接口 | 每 1,000 条 | 每页最低 | 每页条数 |
 |---|---|---|---|
-| 微博热搜（`/v1/weibo/hot`） | $0.05 | $0.0015 | 50 |
+| 微博热搜（`/v1/weibo/hot`） | $0.05 | $0.002 | 50 |
 | 微博评论（`/v1/weibo/comments`） | $0.40 | $0.0025 | 10 |
-| 抖音评论（`/v1/douyin/comments`） | $0.15 | $0.0008 | 10 |
+| 抖音评论（`/v1/douyin/comments`） | $0.12 | $0.0008 | 10 |
 | B 站评论（`/v1/bilibili/comments`） | $0.50 | $0.003 | 10 |
 | 小红书评论（`/v1/xiaohongshu/comments`） | $1.20 | $0.008 | 10 |
 | 小红书笔记搜索（`/v1/xiaohongshu/search`） | $0.80 | $0.010 | 20 |
 | 抖音视频搜索（`/v1/douyin/search`） | $5.00 | $0.03 | 10 |
-| 淘宝商品搜索（`/v1/taobao/search`） | $6.00 | $0.04 | 10 |
+| 淘宝商品搜索（`/v1/taobao/search`） | $5.00 | $0.03 | 10 |
 
 充值在[充值页](https://silklinedata.com/billing)：刷卡、Link、Apple Pay、Google Pay、微信支付、支付宝或 USDT。每次充值另加 5% + 0.50 美元的支付手续费，哪种付法都一样，付之前会显示。
 
