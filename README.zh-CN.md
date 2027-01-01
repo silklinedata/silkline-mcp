@@ -157,7 +157,7 @@ Cursor 的按钮从环境变量 `SILKLINE_API_KEY` 读 key。VS Code 的按钮�
 
 ## 示例脚本
 
-还没有 key 也能先跑一条：`curl https://api.silklinedata.com/v1/demo/weibo/hot`，回微博热搜缓存的 5 条，不收钱。[`examples/`](examples/) 里两个只用 Python 标准库的脚本：`export_csv.py` 把一个接口翻页导成 CSV，到条数或花费上限就停；`compare_platforms.py` 同一个关键词在小红书、抖音、微博各搜一次，出一张表和一个 CSV。两个都在 2026-12-07 用真实数据跑过，结果写在 [examples/README.md](examples/README.md)。
+还没有 key 也能先跑一条：`curl https://api.silklinedata.com/v1/demo/weibo/hot`，回微博热搜缓存的 5 条，不收钱。[`examples/`](examples/) 里三个只用 Python 标准库的脚本：`export_csv.py` 把一个接口翻页导成 CSV，到条数或花费上限就停；`compare_platforms.py` 同一个关键词在小红书、抖音、微博各搜一次，出一张表和一个 CSV；`douyin_comments.py` 把一条抖音视频下的评论和回复取成一张表。前两个在 2026-12-07 用真实数据跑过，结果写在 [examples/README.md](examples/README.md)。
 
 ## 有没有能查小红书、抖音的 MCP 服务？
 
@@ -236,6 +236,20 @@ curl https://api.silklinedata.com/v1/douyin/comments \
 ```
 
 每条评论回一条记录（`commentId`、`awemeId`、`parentCommentId`、`text`、`likeCount`、`replyCount`、`createdAt`、`isPinned` 和评论人的公开资料），用 `cursor` 取下一页。视频链接、`v.douyin.com` 分享链接、数字编号都能用。一份存下的真实返回在[接口页](https://silklinedata.com/endpoints/douyin/comments)，免费跑。
+
+### 怎么用 API 取抖音评论，连回复一起？
+
+先看是谁的视频。账号本人登录你的应用并授权的，抖音开放平台能返回他自己视频下的评论；别人的公开视频，把链接发给 `/v1/douyin/comments` 就行，不用抖音账号，也不用作者同意授权。
+
+[`examples/douyin_comments.py`](examples/douyin_comments.py) 从一条视频链接直接做到一张表，回复排在它回的那条评论下面：
+
+```bash
+python3 examples/douyin_comments.py https://www.douyin.com/video/7652213670639231729 --limit 2000 --out comments.csv
+```
+
+- **评论多的视频**：脚本交一个任务，最多取 10,000 条，不用自己写翻页；单次请求最多回 100 条。
+- **回复**：带上 `includeReplies`，回复也是一条条记录，`parentCommentId` 写着它回的是哪条。至少有 2 条回复的评论才展开，每条默认最多取 20 条回复，用 `maxRepliesPerComment` 改。
+- **花多少**：回复也按条算。2,000 条、每页满 10 条，一共 0.24 美元；不满的页按每页最低 0.0008 美元收。跑完会打印这次收了多少。
 
 ### Claude 或 ChatGPT 怎么接入抖音数据？
 

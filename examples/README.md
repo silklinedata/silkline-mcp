@@ -26,7 +26,7 @@ The full list, live, is the `weibo/hot` endpoint with your key; its price per re
 
 ## Scripts
 
-Both call the REST API with your key (`export SILKLINE_API_KEY=slk_...`) and need only Python 3.9+.
+All three call the REST API with your key (`export SILKLINE_API_KEY=slk_...`) and need only Python 3.9+.
 
 ### export_csv.py
 
@@ -55,5 +55,15 @@ A real run (2026-12-07):
 | Weibo | 10 | 73 | #瑞幸联名原神# … | 12913 |
 
 `30 posts to luckin.csv; charged 0.0675 USD`
+
+### douyin_comments.py
+
+The comments and replies under one public Douyin video, each reply below the comment it answers, in one CSV. It runs as a job, so one command covers up to 10,000 records.
+
+```bash
+python3 examples/douyin_comments.py https://www.douyin.com/video/7652213670639231729 --limit 2000 --out comments.csv
+```
+
+At $0.12 per 1,000 records (2027-01-01), 2,000 records in full pages cost $0.24. Columns: `commentId`, `parentCommentId`, `createdAt`, `likeCount`, `replyCount`, `isPinned`, `text`.
 
 Prices change over time; each run prints what it was charged.

@@ -273,6 +273,20 @@ curl https://api.silklinedata.com/v1/douyin/comments \
 
 Each comment comes back as one record (`commentId`, `awemeId`, `parentCommentId`, `text`, `likeCount`, `replyCount`, `createdAt`, `isPinned` and the commenter's public profile), and `cursor` fetches the next page. A video link, a `v.douyin.com` share link or the numeric ID all work. A stored real answer, free to run, is on the [endpoint page](https://silklinedata.com/endpoints/douyin/comments).
 
+### How to get Douyin comments through an API, replies included
+
+It depends on whose video it is. For videos of an account that logs in to your app and authorises it, Douyin's own open platform returns the comments. For any other public video, send its link to `/v1/douyin/comments`: no Douyin account and no approval from the creator.
+
+[`examples/douyin_comments.py`](examples/douyin_comments.py) does the whole thing, from a video link to a spreadsheet with each reply under its comment:
+
+```bash
+python3 examples/douyin_comments.py https://www.douyin.com/video/7652213670639231729 --limit 2000 --out comments.csv
+```
+
+- **Long threads:** it submits one job for up to 10,000 records, so there is no cursor loop to write. A single request returns up to 100.
+- **Replies:** `includeReplies` adds them as ordinary records whose `parentCommentId` names the comment they answer. Comments with at least 2 replies are expanded, up to 20 replies each unless you change `maxRepliesPerComment`.
+- **Cost:** replies count as records. 2,000 records in full pages of 10 cost $0.24; short pages are charged the $0.0008 minimum. The script prints what the job was charged.
+
 ### Connect Claude or ChatGPT to Douyin data
 
 You need no Douyin account and no key to copy. In claude.ai, Claude Desktop or ChatGPT, add a custom connector (ChatGPT calls it a custom MCP server) with this address:
@@ -435,10 +449,11 @@ Put the key in your client's secret settings or an environment variable, not in 
 
 ## Examples
 
-One `curl` you can run before you have a key (Weibo hot search, five cached records, nothing charged), and two scripts in [`examples/`](examples/) that call the REST API with your key (Python standard library only):
+One `curl` you can run before you have a key (Weibo hot search, five cached records, nothing charged), and three scripts in [`examples/`](examples/) that call the REST API with your key (Python standard library only):
 
 - `export_csv.py`: one endpoint to a CSV, paging until a record count or a spending cap.
 - `compare_platforms.py`: one keyword on Xiaohongshu, Douyin and Weibo, a table and a CSV.
+- `douyin_comments.py`: the comments and replies under one Douyin video, threaded, in a CSV.
 
 ## What is in this repository
 
