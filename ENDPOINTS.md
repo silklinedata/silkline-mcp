@@ -52,7 +52,7 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 | `weibo/comments` | **Post comments**. Send post links or IDs; get each post's comments with text, likes, reply count, time and the commenter's public profile. | $0.0004 | $0.0025 | yes |
 | `weibo/following` | **User following (public list)**. Send user IDs or profile links; get the accounts each user follows, newest first, with public profile fields such as followers and verification. | $0.00025 | $0.0015 | yes |
 | `weibo/homeFeed` | **Home recommendation feed (app)**. No input needed; get posts from Weibo's app home recommendation feed with text, author, counts and publish time, promoted posts left out. | $0.0005 | $0.0015 | yes |
-| `weibo/hot` | **Trending list (hot search)**. No input needed; get the current Weibo hot search list with rank, keyword, heat value, label and link. | $0.00005 | $0.002 | yes |
+| `weibo/hot` | **Trending list (hot search)**. No input needed; get the current Weibo hot search list with rank, keyword, heat value, label and link. | $0.00006 | $0.002 | yes |
 | `weibo/likes` | **People who reacted to a post**. Send post links or IDs; get the people who reacted to each post (about 50 per post) with reaction type and public profile. | $0.0004 | $0.0012 | yes |
 | `weibo/picSearch` | **Search pictures by keyword**. Send a keyword; get matching pictures with full-size and small image links, post text and ID, author and time. | $0.0008 | $0.0015 | yes |
 | `weibo/post` | **Post details**. Send post links or IDs; get each post's text, author, likes, comments, reposts, publish time, video fields and link. | $0.0025 | $0.0015 | no |
@@ -116,7 +116,7 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 | `tiktok/soundSearch` | **Search sounds by keyword**. Send search keywords; get the sounds TikTok finds with ID, title, artist, length, videos made with it and original flag. | $0.00025 per short record<br>$0.00025 per detail record | $0.0015 | yes |
 | `tiktok/transcript` | **Video transcript**. Send video links or IDs; get one record per video with everything said as text, timed sentences, language and the other caption languages it has. | $0.0025 | $0.0015 | no |
 | `tiktok/userPlaylists` | **Videos in a profile's playlists**. Send profiles; get the videos in each profile's public playlists, playlist after playlist, with playlistId and playlistTitle. | $0.0006 per short record | $0.004 | yes |
-| `tiktok/userPosts` | **Videos of a profile**. Send profiles; get each profile's latest videos, pinned first, with views, likes, comments, shares, caption and hashtags. | $0.0004 | $0.002 | yes |
+| `tiktok/userPosts` | **Videos of a profile**. Send profiles; get each profile's latest videos, pinned first, with views, likes, comments, shares, caption and hashtags. | $0.0003 | $0.002 | yes |
 | `tiktok/userReposts` | **Videos a profile reposted**. Send profiles; get the videos each public profile reposted, with views, likes, comments, caption and the original author. | $0.0004 per short record | $0.003 | yes |
 | `tiktok/userSearch` | **Search profiles by keyword**. Send search keywords; get matching profiles with handle, name, ID, follower, following, video and like counts, and verified flag. | $0.00025 per detail record | $0.0015 | yes |
 | `tiktok/userSounds` | **Sounds of a profile**. Send profiles; get the sounds each profile has made or published with ID, title, artist, length and videos made with it. | $0.0008 per short record | $0.003 | yes |
@@ -335,7 +335,7 @@ Call any of them through the MCP server with `call_endpoint` and the endpoint id
 | `pugongying/keyword` | **Keyword statistics**. Send keywords; get one report per keyword with search index, note and blogger counts, impressions, reads, engagements and the blogger mix. | $0.05 per detail record | $0.03 | no |
 | `pugongying/liveSearch` | **Live-commerce streamers**. Optionally send a streamer name; get live-commerce streamers with followers, live figures, viewer counts and sales ranges. | $0.005 | $0.03 | yes |
 | `pugongying/noteReport` | **Note reports**. Send note IDs or note links; get one record per note with title, date, impressions, reads, likes, saves, comments and shares. | $0.025 per detail record | $0.015 | no |
-| `pugongying/search` | **Find bloggers**. Send a keyword or filters; get bloggers with follower count, price quotes, median reads and engagements, categories and recent notes. | $0.004 | $0.04 | yes |
+| `pugongying/search` | **Find bloggers**. Send a keyword or filters; get bloggers with follower count, price quotes, median reads and engagements, categories and recent notes. | $0.0025 | $0.04 | yes |
 | `pugongying/similarBloggers` | **Similar bloggers**. Send blogger user IDs or profile links; get up to 8 bloggers listed as similar to each one, with followers, categories, quoted prices, median reads and median engagements. | $0.012 | $0.03 | yes |
 
 ## Huahuo
